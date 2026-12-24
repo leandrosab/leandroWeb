@@ -49,7 +49,7 @@ const message = $('.message'), bands = $$('.band'), strokes = $$('.signature pat
 const lengths = strokes.map(p => p.getTotalLength()), total = lengths.reduce((a, b) => a + b, 0);
 // Photo trip: the page scrolls down while the photos slide sideways
 const trip = $('.trip'), track = $('.trip-track'), shots = $$('.trip figure');
-const SPEED = .8;                                              // less scrolling than sliding
+const SPEED = .6;                                              // less scrolling than sliding
 const phone = matchMedia('(max-width: 760px)');
 let run = 0, mids = [];                                        // where the middle of each photo sits on the track
 function measure() {
@@ -128,9 +128,9 @@ else {
   document.fonts.ready.then(() => { measure(); update(); }); addEventListener('load', () => { measure(); update(); }); measure(); update();
 }
 
-// Play the race only while it is on screen, and open the photo fan when it arrives
-const race = $('.p-race video');
-new IntersectionObserver(([e]) => { e.isIntersecting && !calm ? race.play().catch(() => {}) : race.pause(); }).observe(race);
+// Play the race clips only while they are on screen, and open the photo fan when it arrives
+const races = new IntersectionObserver(list => list.forEach(({ target: v, isIntersecting: on }) => { on && !calm ? v.play().catch(() => {}) : v.pause(); }));
+$$('.trip video').forEach(v => races.observe(v));
 new IntersectionObserver(([e]) => e.target.classList.toggle('open', e.isIntersecting), { threshold: .35 }).observe($('.fan'));
 
 // The background lines only move while their section is on screen

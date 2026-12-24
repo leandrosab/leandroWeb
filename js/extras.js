@@ -28,7 +28,7 @@ const NOW = {
 const PLACES = {
   milan: { name: 'Milan', km: 207, photos: ['milan-duomo', 'milan-galleria', 'milan-arch'] },
   istria: { name: 'Istria', km: 495, photos: ['istria'] },
-  budapest: { name: 'Budapest', km: 824, photos: ['parliament', 'chain-bridge', 'bastion', 'tram'] },
+  budapest: { name: 'Budapest', km: 824, photos: ['parliament', 'bastion-dusk', 'chain-bridge', 'tram-bridge', 'castle', 'tram'] },
 };
 {
   const map = $('.map'), row = $('.map-photos'); let now = 'milan';
