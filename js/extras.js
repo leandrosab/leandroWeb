@@ -4,7 +4,7 @@
 const NOW = {
   'Learning': { en: 'AL for Business Central', de: 'AL für Business Central' },
   'Building': { en: 'This website', de: 'Diese Website' },
-  'Listening': null,                                           // e.g. { en: 'Song or artist' }
+  'Listening': { en: 'MF DOOM' },
   'Next up': null,                                             // e.g. { en: 'Ski weekend', de: 'Skiwochenende' }
 };
 {

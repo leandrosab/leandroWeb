@@ -1,5 +1,5 @@
 // The hero: lines up the photo and gives it a little depth.
-// Wherever the pointer goes, Leandro turns into his code twin, wearing a 3D mask.
+// Wherever the pointer goes, Leandro turns into his code twin, wearing a 3D mask that builds itself out of blocks.
 (() => {
   const hero = document.querySelector('.hero'), canvas = hero.querySelector('.reveal');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -62,48 +62,73 @@
       d=max(d,-p.y-1.03);
       if(p.z>0.){d+=.045*smoothstep(.02,-.02,visor(p));d+=.05*smoothstep(.012,-.012,vents(p));}
       return d;}
-    float bits(vec2 p){vec2 c=floor(p);float row=h(vec2(c.y,3.)).x;                          // rows that look like lines of code
-      float x=c.x-floor(t*(3.+3.*row));return step(-.25,h(vec2(floor(x/ (2.+floor(3.*fract(row*7.)))),c.y)).x)*step(.18,fract(p.y))*step(fract(p.y),.66);}
-    float room(vec3 r){                                                                      // studio lights for the reflections
-      return .10+.95*smoothstep(.45,.62,r.y)*smoothstep(1.,.8,r.y)*smoothstep(.9,.3,abs(r.x))+.75*smoothstep(.62,.72,-r.x)*smoothstep(-.5,.1,r.y)+.35*smoothstep(.75,.9,r.x)+.16*smoothstep(-.2,-.9,r.y);}
-    vec4 mask(vec2 q,mat3 R,float aa){
+    const float C=.078;                                                                     // size of one block
+    float eyes(vec3 p){                                                                      // two glowing eyes that look around and blink
+      vec2 e=vec2(abs(p.x-look.x*-5.)-.30,p.y-.115-look.y*4.);
+      float blink=smoothstep(.10,.03,abs(fract(t*.21)-.5))+smoothstep(.06,.02,abs(fract(t*.21)-.62));
+      return step(abs(e.x),.085)*step(abs(e.y),mix(.125,.03,min(blink,1.)));}
+    vec4 mask(vec2 q,mat3 R){
+      float beat=floor(t*11.),row=floor(q.y*9.);                                             // now and then a few rows slip sideways
+      q.x+=step(.80,h(vec2(floor(t*1.3),5.)).x*.5+.5)*step(.45,h(vec2(row,beat)).x)*h(vec2(beat,row)).y*.16;
       vec3 ro=R*vec3(q*.86,4.2),rd=R*normalize(vec3(q*.14,-4.2));
-      float z=2.6,d=1.,near=1.;
-      for(int i=0;i<64;i++){d=sd(ro+rd*z);near=min(near,d);if(d<.0006||z>6.)break;z+=d*.85;}
-      float a=smoothstep(aa,0.,near);if(a<=0.)return vec4(0.);
-      vec3 p=ro+rd*z;vec2 e=vec2(.007,0.);
-      vec3 n=normalize(vec3(sd(p+e.xyy)-sd(p-e.xyy),sd(p+e.yxy)-sd(p-e.yxy),sd(p+e.yyx)-sd(p-e.yyx)));
-      vec3 N=n*R,V=-rd*R,r=reflect(-V,N);                                                    // back to view space
-      float diff=max(dot(N,normalize(vec3(-.45,.75,.55))),0.),fre=pow(1.-max(dot(N,V),0.),4.),env=room(r);
-      float v=p.z>0.?visor(p):1.,ax=abs(p.x);
-      vec3 base=vec3(.80,.82,.87);
-      base=mix(base,vec3(.095,.105,.125),smoothstep(.008,-.008,p.y-(-.30+.20*ax)));           // dark chin
-      base=mix(base,vec3(.78,.05,.08),smoothstep(.008,-.008,abs(p.x+.30)-.062)*step(.36,p.y)); // racing stripe
-      base=mix(base,vec3(.10,.11,.13),smoothstep(.008,-.008,abs(p.x+.40)-.014)*step(.36,p.y));
-      base=mix(base,vec3(.03),smoothstep(.006,-.012,p.z>0.?vents(p):1.));
-      vec3 c=base*(.20+.72*diff)+env*(.20+.8*fre);
-      c*=1.-.75*smoothstep(.022,.006,abs(v-.012));                                           // dark seam around the visor
-      vec3 g=vec3(.012,.014,.03)+vec3(.38,.47,1.)*bits(vec2(p.x*46.,p.y*26.))*.85*smoothstep(-.015,-.07,v)+env*(.22+.9*fre);
-      c=mix(c,g,smoothstep(.004,-.004,v));
-      c*=.72+.28*smoothstep(-1.05,-.5,p.y);
-      return vec4(pow(min(c,1.),vec3(.92)),a);}`;
-  const DRAW = `precision highp float;varying vec2 v;uniform sampler2D trail,code,photo,depth;uniform vec2 res,off,look;uniform float ratio,t,aa;uniform vec2 sc;uniform vec3 disc,head;uniform mat3 pose;${NOISE}${MASK}
+      float b=dot(ro,rd),w=b*b-dot(ro,ro)+1.69;if(w<0.)return vec4(0.);
+      float z=-b-sqrt(w),end=-b+sqrt(w);
+      vec3 o=(ro+rd*z)/C,inv=1./rd,st=sign(rd),cell=floor(o),side=(cell+.5+.5*st-o)*inv,dl=abs(inv);
+      for(int i=0;i<90;i++){
+        vec3 c=(cell+.5)*C;float d=sd(c);
+        if(d<0.&&d>-.17){
+          vec2 g=(c*R).xy;                                                                   // where this block sits on the screen
+          vec2 at=(head.xy+g*head.z*vec2(1.,-1.))/res;
+          float id=h(cell.xy+cell.z*17.3).x*.5+.5;
+          float grow=smoothstep(0.,.20,texture2D(trail,vec2(at.x,1.-at.y)).r-.20-id*.24);
+          if(grow>.02){
+            float hs=C*.502*grow;vec3 m=(ro-c)*inv,k=abs(inv)*hs,t1=-m-k,t2=-m+k;
+            float tn=max(max(t1.x,t1.y),t1.z),tf=min(min(t2.x,t2.y),t2.z);
+            if(tn<tf){
+              vec3 n=-st*step(t1.yzx,t1.xyz)*step(t1.zxy,t1.xyz),p=ro+rd*tn,N=n*R,r=reflect(rd*R,N);
+              vec3 e=abs(p-c)/hs;e=mix(e,vec3(0.),abs(n));float edge=smoothstep(.80,.97,max(e.x,max(e.y,e.z)));
+              float v=c.z>0.?visor(c):1.,ax=abs(c.x),diff=max(dot(N,normalize(vec3(-.45,.75,.55))),0.);
+              vec3 base=vec3(.93,.95,1.)*(.88+.12*id);
+              if(c.y<-.30+.20*ax)base=vec3(.105,.115,.14)*(.8+.5*id);                          // dark chin
+              if(abs(c.x+.30)<.08&&c.y>.36)base=vec3(.82,.05,.08);                             // racing stripe
+              vec3 col=base*(.34+.62*diff+.30*max(N.z,0.));
+              col+=(.05+.16*id)*smoothstep(.55,.8,r.y);
+              if(v<0.){                                                                        // visor: dark blocks, eyes, code running through
+                float run=step(.62,h(vec2(floor(c.x/C)-floor(t*(4.+3.*h(vec2(cell.y,3.)).x)),cell.y)).x);
+                col=vec3(.02,.025,.05)+vec3(.12,.17,.75)*run*.55+.05*diff;
+                col=mix(col,vec3(.86,.90,1.),eyes(c));}
+              else if(id>.965)col=mix(col,vec3(.25,.35,1.)*1.2,.5+.5*sin(t*3.+id*900.));        // a few blocks glow
+              col*=1.-.45*edge;
+              col=mix(vec3(.30,.40,1.),col,smoothstep(.35,1.,grow));                          // new blocks arrive as blue light
+              return vec4(min(col,1.),1.);}}}
+        vec3 s=step(side,side.yzx)*step(side,side.zxy);
+        z=dot(s,side)*C;side+=s*dl;cell+=s*st;
+        if(z>end+b+sqrt(w))break;}
+      return vec4(0.);}
+    float dust(vec2 q){                                                              // loose pixels around the edge
+      vec2 g=q*26.+vec2(0.,-t*1.1),c=floor(g),f=abs(fract(g)-.5);float id=h(c).x*.5+.5;
+      float k=texture2D(trail,(c+.5+vec2(0.,t*1.1))/26./vec2(ratio,1.)).r;
+      return step(.74,id)*step(max(f.x,f.y),.42*smoothstep(.10,.24,k)*smoothstep(.40,.26,k)*fract(id*31.));}`;
+  const DRAW = `precision highp float;varying vec2 v;uniform sampler2D trail,code,photo,depth;uniform vec2 res,off,look;uniform float ratio,t;uniform vec2 sc;uniform vec3 disc,head;uniform mat3 pose;${NOISE}${MASK}
     float box(vec2 u){return step(0.,u.x)*step(u.x,1.03)*step(0.,u.y)*step(u.y,1.03);}   // a bit over, so the shift never shows an edge
     void main(){vec2 q=v*vec2(ratio,1.);
       vec2 px=vec2(v.x,1.-v.y)*res, uv=(px-off)/sc;
       vec2 u=uv;for(int i=0;i<4;i++)u=uv+look*(texture2D(depth,u).r-.42);                    // near things move more than far things
       vec4 me=texture2D(photo,u)*box(u);
-      float k=texture2D(trail,v).r+n(q*4.+t*.2)*.10+n(q*9.-t*.3)*.04;
+      float raw=texture2D(trail,v).r,k=raw+n(q*4.+t*.2)*.10+n(q*9.-t*.3)*.04;
       float m=smoothstep(.29,.305,k);
-      if(m<=0.){gl_FragColor=me;return;}
+      if(raw<.06){gl_FragColor=me;return;}
       float ring=smoothstep(disc.z,disc.z-1.5,length(px-disc.xy));
       vec3 col=mix(vec3(.141,.220,1.),vec3(.09,.15,.86),ring);
       float hand=texture2D(depth,u).g*me.a;
       vec2 f=(px-head.xy)/head.z*vec2(1.,-1.);
       float skull=smoothstep(1.16,1.04,length(f*vec2(1.,.94)))*step(-1.,f.y);
       col=mix(col,vec3(1.),texture2D(code,u).r*box(u)*(1.-skull*(1.-hand)));
-      if(dot(f,f)<2.2&&hand<.98){vec4 k3=mask(f,pose,aa);col=mix(col,k3.rgb,k3.a*(1.-hand));}
-      gl_FragColor=vec4(mix(me.rgb,col,m),mix(me.a,1.,m));}`;
+      vec4 o=vec4(mix(me.rgb,col,m),mix(me.a,1.,m));
+      float d=dust(q)*(1.-hand);
+      o=mix(o,vec4(mix(vec3(.141,.220,1.),vec3(1.),step(.35,h(floor(q*26.+vec2(0.,-t*1.1))+7.).x)),1.),d);
+      if(dot(f,f)<2.2&&hand<.98){vec4 b=mask(f,pose);o=mix(o,vec4(b.rgb,1.),b.a*(1.-hand));}
+      gl_FragColor=o;}`;
 
   function program(frag) {
     const p = gl.createProgram();
@@ -202,7 +227,7 @@
     gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, pics[2]); gl.uniform1i(draw.u('depth'), 3);
     gl.uniform2f(draw.u('look'), lx * -.024, ly * .020);
     const mx = x + PHOTO.maskX * s + lx * 7, my = y + PHOTO.maskY * s - ly * 5;
-    gl.uniform3f(draw.u('head'), mx, my, PHOTO.mask * s); gl.uniform1f(draw.u('aa'), 1.6 / (PHOTO.mask * s));
+    gl.uniform3f(draw.u('head'), mx, my, PHOTO.mask * s);
     gl.uniformMatrix3fv(draw.u('pose'), false, pose(.20 - lx * .36, .04 - ly * .22, -.22));
     gl.uniform2f(draw.u('res'), W, H); gl.uniform2f(draw.u('off'), x, y);
     gl.uniform1f(draw.u('ratio'), W / H); gl.uniform1f(draw.u('t'), t);

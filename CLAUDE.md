@@ -17,7 +17,7 @@ Personal website of Leandro Šabotić. Static site: plain HTML, CSS and JS, no f
 ## Good to know
 
 - `js/reveal.js` draws the hero in WebGL: the photo with a slight 3D shift (`img/depth.webp`: red = depth, green = hands), and where the pointer goes a blue layer with the code portrait (`img/code.webp`) and a 3D mask, modelled as a distance field in the `MASK` shader. `PHOTO` holds positions measured on the original 2576x1449 photo. If the photo changes, all three images need the same framing and `PHOTO` must be measured again.
-- The mask is an own design (faceted shell, code visor, racing stripe). Do not turn it into a known character's or artist's mask.
+- The mask is an own design (built from blocks that assemble where the pointer goes, pixel eyes in a code visor, racing stripe). Do not turn it into a known character's or artist's mask.
 - The photo trip (`.trip`) is pinned and slides sideways on every screen. `measure()` in `js/main.js` sets its height.
 - Phones get their own show, because there is no hover: the two sides slide over each other, the garage is a pile of sticky cards, scribbles draw themselves (class `live`) and the photo fan turns by itself. Keep new effects working by scroll or tap.
 - Photos are cropped so strangers' faces and number plates stay out. Do the same with new ones, and strip location data before committing.
