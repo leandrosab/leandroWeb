@@ -25,3 +25,7 @@ Personal website of Leandro Šabotić. Static site: plain HTML, CSS and JS, no f
 - Only write facts about Leandro that he has confirmed. No birth date, phone number or address on the site.
 - `impressum.html` and `datenschutz.html` are in German and English. The contact is marked with `<!-- KONTAKT -->` in four places. If the site ever gets analytics, a form, embeds or another host, update `datenschutz.html` in the same commit.
 - Leandro works on ERP with Microsoft Dynamics 365 Business Central, in AL and C/AL. The `.job` section explains it with a made-up AL example. Never put real customer names, code or screenshots from Boss Info on the site.
+- Languages: English lives in `index.html`, German in `js/lang.js` (key = the exact English text). Change both together. Swiss spelling: ss, never ß.
+- The "Now" box is edited at the top of `js/extras.js`. Trip map places are there too; the outline comes from Natural Earth.
+- The mini game may be removed: delete the section and the lines marked `GAME` in `index.html`, plus `css/game.css` and `js/game.js`. Then drop the game from both `datenschutz.html` texts.
+- The signature is a redrawn version, not the one Leandro signs documents with. Never put a scan of the real one online.

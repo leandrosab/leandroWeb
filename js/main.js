@@ -16,7 +16,7 @@ const go = el => lenis ? lenis.scrollTo(el, { duration: 1.3 }) : el.scrollIntoVi
 const button = $('.menu-button'), menu = $('#menu');
 function toggle(open) {
   menu.classList.toggle('open', open); menu.inert = !open;
-  button.setAttribute('aria-expanded', open); $('.menu-word').textContent = open ? 'Close' : 'Menu';
+  button.setAttribute('aria-expanded', open); $('.menu-word').textContent = t(open ? 'Close' : 'Menu');
   for (const el of [$('main'), $('.social'), $('.end')]) el.inert = open;
   tint();
   if (lenis) open ? lenis.stop() : lenis.start();
@@ -30,9 +30,13 @@ $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
 }));
 
 // The about text fills in word by word
-const fill = $('.fill'), words = fill.textContent.split(' ');
-fill.replaceChildren(...words.flatMap(w => { const s = document.createElement('span'); s.textContent = w; return [s, ' ']; }));
-const spans = [...fill.children];
+const fill = $('.fill');
+let spans;
+function split() {
+  fill.replaceChildren(...fill.textContent.trim().split(/\s+/).flatMap(w => { const s = document.createElement('span'); s.textContent = w; return [s, ' ']; }));
+  spans = [...fill.children];
+}
+split();
 
 // The top bar turns dark over the light sections
 const bar = $('.bar'), light = $$('.light');
@@ -60,9 +64,9 @@ const cars = $$('.shot'), pile = $$('.garage li'), sides = $$('.side'), figures 
 pile.forEach((li, i) => li.style.setProperty('--i', i));
 
 function update() {
-  const t = trip.getBoundingClientRect();
-  if (run && t.top < innerHeight && t.bottom > 0) {
-    const left = run * clamp(-t.top / (run * SPEED));
+  const tr = trip.getBoundingClientRect();
+  if (run && tr.top < innerHeight && tr.bottom > 0) {
+    const left = run * clamp(-tr.top / (run * SPEED));
     track.style.transform = `translate3d(${-left}px,0,0)`;
     for (const s of shots) {
       const b = s.getBoundingClientRect(), mid = (b.left + b.width / 2) / innerWidth - .5;
@@ -109,12 +113,14 @@ function update() {
     spans.forEach((s, i) => s.style.setProperty('--k', .16 + .84 * clamp((p - i) / 4)));
   }
 }
+if (calm) addEventListener('langchange', split);
 if (calm) strokes.forEach(s => { s.style.setProperty('--o', 0); s.style.setProperty('--v', 'visible'); });
 else {
   let queued = false;
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; update(); }); } };
   addEventListener('scroll', ask, { passive: true }); let lastWidth = innerWidth;                                  // phones fire resize when the address bar hides: ignore that
   addEventListener('resize', () => { if (innerWidth !== lastWidth || !phone.matches) { lastWidth = innerWidth; measure(); } ask(); });
+  addEventListener('langchange', () => { split(); measure(); ask(); });
   document.fonts.ready.then(() => { measure(); update(); }); addEventListener('load', () => { measure(); update(); }); measure(); update();
 }
 
@@ -161,7 +167,7 @@ if (matchMedia('(hover: hover)').matches) {
 $$('[data-copy]').forEach(b => {
   const label = b.textContent;
   b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Name copied'; }
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = t('Name copied'); }
     catch { b.textContent = b.dataset.copy; }
     setTimeout(() => { b.textContent = label; }, 2600);
   });
@@ -170,9 +176,11 @@ $$('[data-copy]').forEach(b => {
 // Time at Boss Info, and the time in Sursee
 {
   const now = new Date(), n = (now.getFullYear() - 2025) * 12 + now.getMonth() - 7;
-  const y = Math.floor(n / 12), m = n % 12, part = (v, w) => v ? `${v} ${w}${v > 1 ? 's' : ''}` : '';
-  $('#uptime').textContent = [part(y, 'year'), part(m, 'month')].filter(Boolean).join(', ');
+  const y = Math.floor(n / 12), mo = n % 12, part = (v, w) => v ? `${v} ${t(v > 1 ? w + 's' : w)}` : '';
   const f = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Zurich', hour: '2-digit', minute: '2-digit' });
-  const clock = () => { $('#clock').textContent = `${f.format(new Date())} in Sursee`; };
-  clock(); setInterval(clock, 10000);
+  const clock = () => {
+    $('#uptime').textContent = [part(y, 'year'), part(mo, 'month')].filter(Boolean).join(', ');
+    $('#clock').textContent = `${f.format(new Date())} in Sursee`;
+  };
+  clock(); setInterval(clock, 10000); addEventListener('langchange', clock);
 }
