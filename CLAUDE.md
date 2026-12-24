@@ -26,7 +26,7 @@ Personal website of Leandro Šabotić. Static site: plain HTML, CSS and JS, no f
 - Every effect needs a calm version for `prefers-reduced-motion`.
 - Sections with class `light` switch the top bar to dark text.
 - Only write facts about Leandro that he has confirmed. No birth date, phone number or address on the site.
-- `impressum.html` and `datenschutz.html` are in German and English. The contact is marked with `<!-- KONTAKT -->` in four places. If the site ever gets analytics, a form, embeds or another host, update `datenschutz.html` in the same commit.
+- `impressum.html` and `datenschutz.html` are in German and English. The contact is his Hotmail address, marked with `<!-- KONTAKT -->` in four places. If the site ever gets analytics, a form, embeds or another host, update `datenschutz.html` in the same commit.
 - Leandro works on ERP with Microsoft Dynamics 365 Business Central, in AL and C/AL. The `.job` section explains it with a made-up AL example. Never put real customer names, code or screenshots from Boss Info on the site.
 - Languages: English lives in `index.html`, German in `js/lang.js` (key = the exact English text). Change both together. Swiss spelling: ss, never ß.
 - The "Now" box is edited at the top of `js/extras.js`. Trip map places are there too; the outline comes from Natural Earth.
