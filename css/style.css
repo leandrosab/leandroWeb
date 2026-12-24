@@ -106,6 +106,11 @@ h1 .fine{font-size:.575em;letter-spacing:-.03em;margin-bottom:.02em}
 .p-bast{align-self:flex-start;margin-top:12vh}.p-bast>div{width:min(36vw,52vh);height:46vh}.p-race{align-self:flex-end;margin-bottom:7vh}.p-race>div{width:min(38vw,54vh);height:66vh}
 .p-chain>div{width:min(56vw,82vh);height:60vh}
 
+.p-tall>div{width:min(38vw,54vh);height:70vh}
+.pair{flex:none;display:grid;gap:3.4vh}
+.pair .p-s>div{width:min(30vw,44vh);height:31vh}
+.pair .p-s:last-child{margin-left:min(9vw,13vh)}.pair.flip .p-s:last-child{margin-left:0}.pair.flip .p-s:first-child{margin-left:min(9vw,13vh)}
+
 /* on and off: two figures drinking to each other */
 .sides{display:flex;min-height:100svh;background:var(--blue);overflow:hidden}
 .side{position:relative;flex:1 1 0;min-width:0;padding:clamp(100px,15vh,170px) clamp(18px,2.6vw,44px) 0;display:flex;flex-direction:column}
@@ -131,6 +136,9 @@ h1 .fine{font-size:.575em;letter-spacing:-.03em;margin-bottom:.02em}
 .garage ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3.2vw,52px) clamp(12px,1.3vw,22px)}
 .garage li:first-child{grid-area:span 2/span 2;display:flex;flex-direction:column}
 .garage li:first-child .shot{flex:1;aspect-ratio:auto}
+.garage .wide{grid-column:span 2}
+.garage .wide .shot{aspect-ratio:16/9}
+.garage .wide+li{display:flex;flex-direction:column}.garage .wide+li .shot{flex:1;aspect-ratio:auto}
 .shot{position:relative;overflow:hidden;aspect-ratio:4/3;clip-path:inset(var(--clip,0) 0 0 0)}
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale 1.1s var(--ease),clip-path .8s var(--ease)}
 .shot .two{clip-path:inset(0 0 0 100%)}
@@ -183,33 +191,54 @@ h1 .fine{font-size:.575em;letter-spacing:-.03em;margin-bottom:.02em}
 }
 @media(max-width:760px){
   .menu-word{display:none}
-  .trip-pin{position:relative;height:auto}
-  .trip-pin::before{display:none}
-  .trip-track{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:auto;height:auto;gap:44px 0;padding:70px var(--gap) 90px;transform:none!important}
-  .trip-track>*{grid-column:1/-1;margin:0!important;width:auto}
-  .trip h2{font-size:27vw}.trip-line{font-size:11vw;width:auto}
-  .trip figure>div{width:100%!important;height:auto!important;aspect-ratio:4/5}
-  .p-lake>div,.p-parl>div,.p-chain>div{aspect-ratio:5/4!important}
-  .p-sea,.p-bast{grid-column:1/5}.p-tram,.p-race{grid-column:3/7}
-  .sides{flex-direction:column;min-height:0}
-  .side{flex:none;padding:84px var(--gap) 0}
-  .side-off{padding-top:70px}
-  .side h2{font-size:21vw}
-  .side ul{margin-bottom:34px}
-  .side img{width:104vw}
-  .side-on img{margin-right:-2vw}.side-off img{margin-left:-2vw}
-  .garage ul{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .garage li:nth-child(1){grid-area:auto/span 2}.garage li:first-child .shot{aspect-ratio:4/3;flex:none}
-  .garage li:last-child{grid-column:span 2}
-  .garage li p{display:block}.garage li span{display:block}
-  .garage h2,.built h2,.social h2{font-size:18vw}
+  .band{font-size:46vw}.band-fine{font-size:36vw}
+  .message figure{width:64vw}
+
+  /* the trip stays sideways: scrolling down moves through the photos */
+  .trip-track{gap:34px}
+  .trip h2{font-size:32vw}
+  .trip-line{font-size:12.5vw;width:6.6em}
+  .trip figure>div{height:62svh}
+  .p-lake>div,.p-parl>div{width:84vw}.p-tram>div,.p-race>div,.p-tall>div{width:70vw}
+  .p-tram{margin-top:14svh}.p-race{margin-bottom:9svh}.p-tall:nth-of-type(odd){align-self:flex-end;margin-bottom:9svh}
+  .pair{gap:22px}
+  .pair .p-s>div{width:56vw;height:30svh}
+  .pair .p-s:last-child,.pair.flip .p-s:first-child{margin-left:16vw}
+
+  /* off the clock slides over on the job */
+  .sides{flex-direction:column;overflow:clip}
+  .side{position:sticky;top:0;flex:none;height:100svh;min-height:560px;padding:92px var(--gap) 0;overflow:hidden;background:var(--coal) url(../img/lines-light.svg) center/cover}
+  .side-off{background-color:var(--blue)}
+  .side h2{font-size:25vw}
+  .side p{font-size:17px}.side ul{font-size:21px;gap:2px 18px}
+  .side img{width:160vw;margin:auto 0 0}
+  .side-on img{align-self:flex-start;margin-left:calc(-1*var(--gap) - 5vw)}
+  .side-off img{align-self:flex-end;margin-right:calc(-1*var(--gap) - 3vw)}
+  .side-on .scribble{height:.62em;top:.66em;right:.2em;stroke-width:5}
+  .scribble{stroke:var(--blue)}.side-off .scribble{stroke:var(--coal)}
+
+  /* the garage is a pile: each car lands on the one before */
+  .garage ul{display:block}
+  .garage li,.garage li:first-child{position:sticky;top:calc(80px + var(--i)*7px);display:block;margin-bottom:34px;padding-bottom:16px;background:var(--coal);scale:var(--back,1);transform-origin:50% 0}
+  .shot,.garage li:first-child .shot,.garage .wide .shot,.garage .wide+li .shot{aspect-ratio:1/1.08;clip-path:none}
+  .garage li p{display:flex;align-items:flex-end;margin-top:14px;font-size:16px}
+  .garage li span{font:700 17vw/1 Antonio,sans-serif;text-transform:uppercase;letter-spacing:-.03em}
+  .garage li.live .two{clip-path:inset(0)}
+  .garage h2,.built h2,.social h2{font-size:21vw}
+  .fan{height:104vw}
+  .fan img{width:58vw;margin-left:-29vw;height:88%}
+  .fan.open{--open:7deg}
   .works a{grid-template-columns:minmax(0,1fr);gap:10px;padding:24px 0}
   .work-name{font-size:15vw}
   .work-text{justify-self:start}
 }
-@media(hover:none){.works img{display:block;width:100%;height:auto;margin-top:8px}.peek{display:none}}
+@media(hover:none){
+  .works img{display:block;width:100%;height:auto;margin-top:8px;clip-path:inset(var(--clip,0) 0 0 0)}.peek{display:none}
+  .side.live .scribble path{stroke-dashoffset:0;visibility:visible}
+  .fan{touch-action:pan-y}
+}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .message{height:auto}.message-pin{position:relative}
-  .trip{height:auto!important}.trip-pin{overflow-x:auto}.trip-track{transform:none!important}
+  .trip{height:auto!important}.side,.garage li,.garage li:first-child{position:relative;top:0}.trip-pin{overflow-x:auto}.trip-track{transform:none!important}
 }

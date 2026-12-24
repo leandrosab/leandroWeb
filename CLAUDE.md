@@ -17,7 +17,8 @@ Personal website of Leandro Šabotić. Static site: plain HTML, CSS and JS, no f
 ## Good to know
 
 - `js/reveal.js`: `PHOTO` holds positions measured on the original 2576x1449 photo. If the photo changes, `img/leandro.webp` and `img/code.webp` must keep the same framing, and `PHOTO` must be measured again.
-- The photo trip (`.trip`) is pinned and slides sideways on wide screens. `measure()` in `js/main.js` sets its height. On phones it is a normal column.
+- The photo trip (`.trip`) is pinned and slides sideways on every screen. `measure()` in `js/main.js` sets its height.
+- Phones get their own show, because there is no hover: the two sides slide over each other, the garage is a pile of sticky cards, scribbles draw themselves (class `live`) and the photo fan turns by itself. Keep new effects working by scroll or tap.
 - Photos are cropped so strangers' faces and number plates stay out. Do the same with new ones, and strip location data before committing.
 - Every effect needs a calm version for `prefers-reduced-motion`.
 - Sections with class `light` switch the top bar to dark text.

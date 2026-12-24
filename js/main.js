@@ -43,34 +43,45 @@ addEventListener('scroll', tint, { passive: true }); addEventListener('resize', 
 // Everything that moves with the scroll position
 const message = $('.message'), bands = $$('.band'), strokes = $$('.signature path');
 const lengths = strokes.map(p => p.getTotalLength()), total = lengths.reduce((a, b) => a + b, 0);
-// Photo trip: on wide screens the page scrolls down while the photos slide sideways
+// Photo trip: the page scrolls down while the photos slide sideways
 const trip = $('.trip'), track = $('.trip-track'), shots = $$('.trip figure');
-const wide = matchMedia('(min-width: 761px)');
+const SPEED = .8;                                              // less scrolling than sliding
+const phone = matchMedia('(max-width: 760px)');
 let run = 0;
 function measure() {
-  run = wide.matches && !calm ? Math.max(0, track.scrollWidth - innerWidth) : 0;
-  trip.style.height = run ? `${run + innerHeight}px` : '';
+  run = !calm ? Math.max(0, track.scrollWidth - innerWidth) : 0;
+  trip.style.height = run ? `calc(${run * SPEED}px + 100svh)` : '';
 }
 
 // Cars open from below, the two figures move towards each other
-const cars = $$('.shot'), sides = $('.sides'), figures = $$('.side img');
+const cars = $$('.shot'), pile = $$('.garage li'), sides = $$('.side'), figures = $$('.side img'), previews = $$('.works img');
+pile.forEach((li, i) => li.style.setProperty('--i', i));
 
 function update() {
   const t = trip.getBoundingClientRect();
   if (run && t.top < innerHeight && t.bottom > 0) {
-    const left = run * clamp(-t.top / run);
+    const left = run * clamp(-t.top / (run * SPEED));
     track.style.transform = `translate3d(${-left}px,0,0)`;
     for (const s of shots) {
-      const mid = (s.offsetLeft + s.offsetWidth / 2 - left) / innerWidth - .5;
+      const b = s.getBoundingClientRect(), mid = (b.left + b.width / 2) / innerWidth - .5;
       s.style.setProperty('--shift', `${clamp(mid, -1, 1) * -5}%`);
     }
   }
-  const d = sides.getBoundingClientRect();
-  if (d.top < innerHeight && d.bottom > 0) {
-    const away = (1 - clamp((innerHeight - d.top) / (innerHeight * .95))) * 26;
-    figures[0].style.setProperty('--away', `${-away}vw`); figures[1].style.setProperty('--away', `${away}vw`);
-  }
-  for (const c of cars) {
+  sides.forEach((side, i) => {
+    const d = side.getBoundingClientRect();
+    if (d.top > innerHeight || d.bottom < 0) return;
+    const p = clamp((innerHeight - d.top) / (innerHeight * .95));
+    figures[i].style.setProperty('--away', `${(1 - p) * (phone.matches ? 70 : 26) * (i ? 1 : -1)}vw`);
+    side.classList.toggle('live', p > .85);
+  });
+  if (phone.matches) pile.forEach((li, i) => {                 // cars further down the pile step back
+    const r = li.getBoundingClientRect(), next = pile[i + 1];
+    if (r.top > innerHeight || r.bottom < 0) return;
+    const covered = next ? clamp((r.bottom - next.getBoundingClientRect().top) / r.height) : 0;
+    li.style.setProperty('--back', 1 - covered * .07);
+    li.classList.toggle('live', r.top < innerHeight * .22);
+  });
+  for (const c of [...cars, ...previews]) {
     const r = c.getBoundingClientRect();
     if (r.top < innerHeight * 1.1) c.style.setProperty('--clip', `${(1 - clamp((innerHeight * 1.02 - r.top) / (innerHeight * .5))) * 60}%`);
   }
@@ -94,7 +105,8 @@ if (calm) strokes.forEach(s => { s.style.setProperty('--o', 0); s.style.setPrope
 else {
   let queued = false;
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; update(); }); } };
-  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', () => { measure(); ask(); });
+  addEventListener('scroll', ask, { passive: true }); let lastWidth = innerWidth;                                  // phones fire resize when the address bar hides: ignore that
+  addEventListener('resize', () => { if (innerWidth !== lastWidth || !phone.matches) { lastWidth = innerWidth; measure(); } ask(); });
   document.fonts.ready.then(() => { measure(); update(); }); addEventListener('load', () => { measure(); update(); }); measure(); update();
 }
 
@@ -102,6 +114,20 @@ else {
 const race = $('.p-race video');
 new IntersectionObserver(([e]) => { e.isIntersecting && !calm ? race.play().catch(() => {}) : race.pause(); }).observe(race);
 new IntersectionObserver(([e]) => e.target.classList.toggle('open', e.isIntersecting), { threshold: .35 }).observe($('.fan'));
+
+// The photo fan: tap it to bring the next photo to the front. On phones it also turns by itself
+{
+  const fan = $('.fan'), cards = [...fan.children], half = (cards.length - 1) / 2;
+  let front = half;
+  const deal = () => cards.forEach((c, i) => {
+    const n = (i - front + cards.length + half) % cards.length - half;
+    c.style.setProperty('--n', n); c.style.setProperty('--z', Math.abs(n));
+  });
+  const next = () => { front = (front + 1) % cards.length; deal(); };
+  let tapped = 0;
+  fan.addEventListener('click', () => { tapped = Date.now(); next(); });
+  if (matchMedia('(hover: none)').matches && !calm) setInterval(() => { if (fan.classList.contains('open') && Date.now() - tapped > 4000) next(); }, 1900);
+}
 
 // Project previews follow the pointer
 const peek = $('.peek'), pic = peek.querySelector('img');

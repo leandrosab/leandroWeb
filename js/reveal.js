@@ -100,12 +100,16 @@
   }).catch(() => {});                                          // could not load: keep the plain photo
 
   let from = null, to = null, moved = -1e4, running = false, visible = true, then = 0;
-  addEventListener('pointermove', e => {
+  const point = (px, py, el) => {
+    if (scrollY > H * .9 || el.closest?.('.menu')) return;
     const r = hero.getBoundingClientRect();
-    if (scrollY > H * .9 || !hero.parentElement.contains(e.target) && e.target.closest('.menu')) return;
-    to = [(e.clientX - r.left) / W, 1 - (e.clientY - r.top) / H]; moved = performance.now();
+    to = [(px - r.left) / W, 1 - (py - r.top) / H]; moved = performance.now();
     if (!from) from = to;
-  }, { passive: true });
+  };
+  addEventListener('pointermove', e => point(e.clientX, e.clientY, e.target), { passive: true });
+  // while a finger scrolls the page there are no pointer events, so follow the touch itself
+  addEventListener('touchstart', e => { from = null; point(e.touches[0].clientX, e.touches[0].clientY, e.target); }, { passive: true });
+  addEventListener('touchmove', e => point(e.touches[0].clientX, e.touches[0].clientY, e.target), { passive: true });
 
   function frame(now) {
     if (!visible || document.hidden) { running = false; return; }
@@ -122,7 +126,7 @@
     gl.uniform1i(trail.u('last'), 0);
     gl.uniform2fv(trail.u('a'), from || [-9, -9]); gl.uniform2fv(trail.u('b'), to || [-9, -9]);
     gl.uniform1f(trail.u('ratio'), W / H); gl.uniform1f(trail.u('t'), t);
-    gl.uniform1f(trail.u('size'), 330 * s / H); gl.uniform1f(trail.u('ink'), to ? 1 : 0); gl.uniform1f(trail.u('fade'), .0085 * dt);
+    gl.uniform1f(trail.u('size'), (W < 761 ? 430 : 330) * s / H); gl.uniform1f(trail.u('ink'), to ? 1 : 0); gl.uniform1f(trail.u('fade'), .0085 * dt);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     from = to; bufs.reverse();
 
