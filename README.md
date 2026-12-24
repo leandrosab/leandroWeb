@@ -1,0 +1,29 @@
+# leandroWeb
+
+My personal website. Plain HTML, CSS and JavaScript, no build step.
+
+## Run it
+
+```bash
+python -m http.server 8000
+```
+
+Then open <http://localhost:8000>. Opening `index.html` directly works too, but the code reveal on the photo needs the local server.
+
+## Where things are
+
+| File | What it does |
+| --- | --- |
+| `index.html` | All the text and links |
+| `css/style.css` | Colours and fonts at the top, then one block per section |
+| `js/reveal.js` | The photo and the liquid code layer (WebGL) |
+| `js/main.js` | Smooth scrolling, menu, signature, project previews, clock |
+| `img/` | Photo cutout, code portrait, project screenshots |
+
+## Put it online
+
+In this repo: Settings, Pages, Source "Deploy from a branch", branch `main`, folder `/ (root)`, Save.
+
+## Credits
+
+[Lenis](https://github.com/darkroomengineering/lenis) (MIT) for smooth scrolling. Fonts: Antonio and Instrument Sans (both SIL Open Font License).
