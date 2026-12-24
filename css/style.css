@@ -181,6 +181,24 @@ h1 .fine{font-size:.575em;letter-spacing:-.03em;margin-bottom:.02em}
 .end-row{display:flex;justify-content:space-between;gap:20px;font-weight:500}
 .end-row a{text-decoration:underline;text-underline-offset:5px}
 
+.end-links{display:flex;flex-wrap:wrap;gap:4px 24px}
+
+/* impressum and datenschutz */
+.legal{background:var(--fog);color:var(--coal)}
+.legal .bar{position:absolute;font-weight:500}
+.legal .bar a:last-child{text-decoration:underline;text-underline-offset:5px}
+.legal main{padding:clamp(120px,14vw,200px) var(--gap) clamp(70px,8vw,120px)}
+.legal h1{font-size:clamp(56px,11vw,190px)}
+.legal h1 .fine{font-size:.84em}
+.legal-text{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:70px clamp(40px,7vw,120px);margin-top:clamp(44px,6vw,90px)}
+.legal section{max-width:36em}
+.legal h2{font-size:34px;padding-bottom:14px;border-bottom:2px solid var(--coal)}
+.legal h3{font-size:19px;line-height:1.3;margin:30px 0 6px}
+.legal p+p{margin-top:12px}
+.legal .lead{margin-top:22px;font-size:23px;line-height:1.35;font-weight:500;letter-spacing:-.01em}
+.legal p a,.legal-end a{text-decoration:underline;text-underline-offset:4px}
+.legal-end{display:flex;flex-wrap:wrap;gap:8px 28px;padding:0 var(--gap) var(--gap);font-weight:500}
+
 @media(max-width:760px),(max-aspect-ratio:1/1){
   .hero-text{inset:88px var(--gap) clamp(20px,3.6vw,48px);translate:none;z-index:1}
   .hero-text p{position:absolute;left:0;bottom:0;margin:0;max-width:15em}

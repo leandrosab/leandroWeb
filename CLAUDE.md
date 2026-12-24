@@ -23,3 +23,4 @@ Personal website of Leandro Šabotić. Static site: plain HTML, CSS and JS, no f
 - Every effect needs a calm version for `prefers-reduced-motion`.
 - Sections with class `light` switch the top bar to dark text.
 - Only write facts about Leandro that he has confirmed. No birth date, phone number or address on the site.
+- `impressum.html` and `datenschutz.html` are in German and English. The contact is marked with `<!-- KONTAKT -->` in four places. If the site ever gets analytics, a form, embeds or another host, update `datenschutz.html` in the same commit.
