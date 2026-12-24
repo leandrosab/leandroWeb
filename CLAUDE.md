@@ -12,12 +12,12 @@ Personal website of Leandro Šabotić. Static site: plain HTML, CSS and JS, no f
 - Three colours, everything else comes from the photos: coal `#1b1d21`, fog `#e6e8ec`, ink blue `#2438ff`. They are variables at the top of `css/style.css`.
 - Headings mix two faces: Bodoni Moda (class `fine`) and Antonio. Instrument Sans for text. Fonts are self-hosted in `fonts/`.
 - Sections are flat full-width colour fields. No shadows or gradients. The only rounded cards are the photo fan. Thin wandering lines come from the class `lined` (`dark-lines` on light sections).
-- The running idea is Leandro and his code twin: under the pointer the hero turns into his code twin with a mask, and in "On the job / Off the clock" the two drink to each other.
+- The running idea is Leandro and his code twin: under the pointer the hero turns into source code, and in "On the job / Off the clock" the two drink to each other.
 
 ## Good to know
 
-- `js/reveal.js` draws the hero in WebGL: the photo with a slight 3D shift (`img/depth.webp`: red = depth, green = hands), and where the pointer goes a blue layer with the code portrait (`img/code.webp`) and a 3D mask, modelled as a distance field in the `MASK` shader. `PHOTO` holds positions measured on the original 2576x1449 photo. If the photo changes, all three images need the same framing and `PHOTO` must be measured again.
-- The mask is an own design (built from blocks that assemble where the pointer goes, pixel eyes in a code visor, racing stripe). Do not turn it into a known character's or artist's mask.
+- `js/reveal.js` draws the hero in WebGL: the photo with a slight 3D shift (`img/depth.webp`: red = depth), and where the pointer goes a blue layer with the code portrait (`img/code.webp`). `PHOTO` holds positions measured on the original 2576x1449 photo. If the photo changes, all three images need the same framing and `PHOTO` must be measured again.
+- Leandro tried a 3D mask in the hero and did not like it. Do not bring it back.
 - The photo trip (`.trip`) is pinned and slides sideways on every screen. `measure()` in `js/main.js` sets its height.
 - Phones get their own show, because there is no hover: the two sides slide over each other, the garage is a pile of sticky cards, scribbles draw themselves (class `live`) and the photo fan turns by itself. Keep new effects working by scroll or tap.
 - Photos are cropped so strangers' faces and number plates stay out. Do the same with new ones, and strip location data before committing.
