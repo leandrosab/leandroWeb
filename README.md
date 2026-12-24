@@ -16,11 +16,10 @@ Then open <http://localhost:8000>. Opening `index.html` directly works too, but 
 | --- | --- |
 | `index.html` | All the text and links |
 | `css/style.css` | Colours and fonts at the top, then one block per section |
-| `js/reveal.js` | The photo and the liquid code layer (WebGL) |
+| `js/reveal.js` | The 3D photo, the code layer and the mask (WebGL) |
 | `js/main.js` | Smooth scrolling, menu, signature, sideways photo trip, garage, photo fan, clock |
 | `js/extras.js` | "Now" box (edit it at the top), trip map, hidden terminal |
 | `js/lang.js` | German texts |
-| `js/game.js`, `css/game.css` | Mini game |
 | `img/` | Photos, cutouts, code portraits, background lines and the race video |
 
 ## Put it online

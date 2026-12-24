@@ -3,7 +3,7 @@
 const DE = {
   'Skip to content': 'Zum Inhalt', 'Menu': 'Menü', 'Close': 'Schliessen',
   'Home': 'Start', 'About': 'Über mich', 'What I do': 'Was ich mache', 'Out and about': 'Unterwegs', 'Trip map': 'Reisekarte',
-  'On and off': 'Job und Freizeit', 'Dream garage': 'Traumgarage', 'Things I built': 'Selbst gebaut', 'Game': 'Spiel', 'Say hi': 'Sag hallo',
+  'On and off': 'Job und Freizeit', 'Dream garage': 'Traumgarage', 'Things I built': 'Selbst gebaut', 'Say hi': 'Sag hallo',
   'Apprentice application developer in Sursee, Switzerland': 'Lernender Applikationsentwickler in Sursee',
   'Get to know me': 'Lern mich kennen',
   'Learning it at work, building it at home': 'Im Job gelernt, zuhause gebaut',
@@ -46,10 +46,6 @@ const DE = {
   'Probably at work': 'Wohl gerade am Arbeiten', 'Probably asleep': 'Wohl gerade am Schlafen', 'Off the clock': 'Hat gerade frei',
   'Learning': 'Lernt', 'Building': 'Baut', 'Listening': 'Hört', 'Next up': 'Als Nächstes',
   'km from Sursee, as the crow flies': 'km ab Sursee, Luftlinie',
-  // game (js/game.js)
-  '<span class="fine">Mind the</span> bugs': '<span class="fine">Achtung,</span> Bugs',
-  'Collect the semicolons, dodge the bugs. Steer with your finger, the mouse or the arrow keys.': 'Sammle die Strichpunkte und weich den Bugs aus. Steuern kannst du mit Finger, Maus oder Pfeiltasten.',
-  'Start': 'Start', 'Again': 'Nochmals', 'Best': 'Rekord', 'Syntax error on line': 'Syntaxfehler auf Zeile', 'New record!': 'Neuer Rekord!',
 };
 let LANG = 'en';
 const t = en => LANG === 'de' ? DE[en] ?? en : en;

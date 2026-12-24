@@ -13,14 +13,13 @@
 <link rel="preload" href="fonts/bodoni-moda-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/leandro.webp" as="image">
 <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/game.css"><!-- GAME -->
 <script>
   // Signature intro: once per visit, never with reduced motion or on a direct link to a section
   try { if (!sessionStorage.intro && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro-on'); sessionStorage.intro = 1; } catch {}
 </script>
 </head>
 <body>
-<div class="intro" aria-hidden="true"><svg viewBox="44 40 572 230"><path d="M197 52C176 92 148 124 118 158C88 192 70 224 54 256C96 258 170 246 250 236C372 220 500 204 604 170" pathLength="1" style="animation-duration:0.528s;animation-delay:0.150s"/><path d="M151 203C154 199 160 199 161 202C160 206 153 206 152 203" pathLength="1" style="animation-duration:0.015s;animation-delay:0.690s"/><path d="M250 163C234 160 214 163 211 170C212 179 240 178 242 187C240 197 216 198 203 190" pathLength="1" style="animation-duration:0.079s;animation-delay:0.717s"/><path d="M281 171C268 163 249 173 251 186C254 197 273 192 280 178C277 188 280 194 288 190C305 178 325 150 329 131C330 121 321 123 316 137C308 160 302 184 307 195C314 204 336 198 341 185C342 175 331 173 325 181C332 189 345 184 353 175" pathLength="1" style="animation-duration:0.230s;animation-delay:0.808s"/><path d="M371 167C358 164 346 176 349 186C354 194 371 187 374 176C374 169 368 168 364 172C374 174 380 160 385 143C389 128 398 116 402 122C404 136 402 156 406 170" pathLength="1" style="animation-duration:0.130s;animation-delay:1.051s"/><path d="M377 158C391 154 408 151 424 149" pathLength="1" style="animation-duration:0.031s;animation-delay:1.193s"/><path d="M421 133C419 147 418 160 423 169" pathLength="1" style="animation-duration:0.024s;animation-delay:1.236s"/><path d="M459 149C447 147 439 156 441 165C444 173 454 172 461 167" pathLength="1" style="animation-duration:0.034s;animation-delay:1.272s"/><path d="M236 136C246 146 262 146 276 138C285 133 294 129 303 127" pathLength="1" style="animation-duration:0.047s;animation-delay:1.318s"/><path d="M449 141C456 129 470 119 486 114" pathLength="1" style="animation-duration:0.031s;animation-delay:1.377s"/></svg></div>
+<div class="intro" aria-hidden="true"><svg viewBox="38 18 420 164"><path d="M203 44C178 68 146 92 112 119C88 138 68 153 49 171C74 170 108 163 146 157C236 143 344 131 447 116" pathLength="1" style="animation-duration:0.502s;animation-delay:0.150s"/><path d="M149 126C151 124 153 126 151 128C149 129 148 127 149 126" pathLength="1" style="animation-duration:0.008s;animation-delay:0.662s"/><path d="M221 97C210 94 198 97 197 104C198 112 215 111 217 119C215 130 196 132 184 126" pathLength="1" style="animation-duration:0.076s;animation-delay:0.680s"/><path d="M252 103C243 96 229 102 229 113C231 123 247 120 252 107C251 116 254 121 261 118C271 112 280 94 281 82C280 75 273 80 271 90C268 104 267 114 272 118C280 122 292 116 293 106C292 98 281 99 278 106" pathLength="1" style="animation-duration:0.183s;animation-delay:0.766s"/><path d="M313 95C303 94 297 103 301 111C307 118 321 112 321 102C320 96 315 94 311 97C318 101 328 100 337 95" pathLength="1" style="animation-duration:0.078s;animation-delay:0.959s"/><path d="M352 64C348 80 346 95 349 103C351 108 357 107 361 102" pathLength="1" style="animation-duration:0.045s;animation-delay:1.047s"/><path d="M338 85C347 83 356 81 365 79" pathLength="1" style="animation-duration:0.023s;animation-delay:1.102s"/><path d="M374 83C372 92 371 99 375 102C379 104 383 100 386 95" pathLength="1" style="animation-duration:0.029s;animation-delay:1.135s"/><path d="M376 68C377 67 378 68 377 69" pathLength="1" style="animation-duration:0.002s;animation-delay:1.174s"/><path d="M409 80C399 77 390 85 391 94C393 103 404 104 412 98" pathLength="1" style="animation-duration:0.044s;animation-delay:1.186s"/><path d="M209 65C205 74 209 81 219 78C262 65 312 45 358 29" pathLength="1" style="animation-duration:0.142s;animation-delay:1.240s"/><path d="M398 66C403 61 409 57 416 54" pathLength="1" style="animation-duration:0.018s;animation-delay:1.392s"/></svg></div>
 <a class="skip" href="#about">Skip to content</a>
 
 <header class="bar">
@@ -41,7 +40,6 @@
     <li><a href="#sides">On and off</a></li>
     <li><a href="#garage">Dream garage</a></li>
     <li><a href="#built">Things I built</a></li>
-    <li><a href="#game">Game</a></li><!-- GAME -->
     <li><a href="#contact">Say hi</a></li>
   </ul>
 </nav>
@@ -68,7 +66,7 @@
       <p class="band" data-dir="1">Leandro Šabotić, Sursee, Luzern, Switzerland</p>
       <figure>
         <img src="img/night.jpg" width="880" height="1100" alt="" loading="lazy">
-        <svg class="signature" viewBox="44 40 572 230" aria-hidden="true"><path d="M197 52C176 92 148 124 118 158C88 192 70 224 54 256C96 258 170 246 250 236C372 220 500 204 604 170" pathLength="1"/><path d="M151 203C154 199 160 199 161 202C160 206 153 206 152 203" pathLength="1"/><path d="M250 163C234 160 214 163 211 170C212 179 240 178 242 187C240 197 216 198 203 190" pathLength="1"/><path d="M281 171C268 163 249 173 251 186C254 197 273 192 280 178C277 188 280 194 288 190C305 178 325 150 329 131C330 121 321 123 316 137C308 160 302 184 307 195C314 204 336 198 341 185C342 175 331 173 325 181C332 189 345 184 353 175" pathLength="1"/><path d="M371 167C358 164 346 176 349 186C354 194 371 187 374 176C374 169 368 168 364 172C374 174 380 160 385 143C389 128 398 116 402 122C404 136 402 156 406 170" pathLength="1"/><path d="M377 158C391 154 408 151 424 149" pathLength="1"/><path d="M421 133C419 147 418 160 423 169" pathLength="1"/><path d="M459 149C447 147 439 156 441 165C444 173 454 172 461 167" pathLength="1"/><path d="M236 136C246 146 262 146 276 138C285 133 294 129 303 127" pathLength="1"/><path d="M449 141C456 129 470 119 486 114" pathLength="1"/></svg>
+        <svg class="signature" viewBox="38 18 420 164" aria-hidden="true"><path d="M203 44C178 68 146 92 112 119C88 138 68 153 49 171C74 170 108 163 146 157C236 143 344 131 447 116" pathLength="1"/><path d="M149 126C151 124 153 126 151 128C149 129 148 127 149 126" pathLength="1"/><path d="M221 97C210 94 198 97 197 104C198 112 215 111 217 119C215 130 196 132 184 126" pathLength="1"/><path d="M252 103C243 96 229 102 229 113C231 123 247 120 252 107C251 116 254 121 261 118C271 112 280 94 281 82C280 75 273 80 271 90C268 104 267 114 272 118C280 122 292 116 293 106C292 98 281 99 278 106" pathLength="1"/><path d="M313 95C303 94 297 103 301 111C307 118 321 112 321 102C320 96 315 94 311 97C318 101 328 100 337 95" pathLength="1"/><path d="M352 64C348 80 346 95 349 103C351 108 357 107 361 102" pathLength="1"/><path d="M338 85C347 83 356 81 365 79" pathLength="1"/><path d="M374 83C372 92 371 99 375 102C379 104 383 100 386 95" pathLength="1"/><path d="M376 68C377 67 378 68 377 69" pathLength="1"/><path d="M409 80C399 77 390 85 391 94C393 103 404 104 412 98" pathLength="1"/><path d="M209 65C205 74 209 81 219 78C262 65 312 45 358 29" pathLength="1"/><path d="M398 66C403 61 409 57 416 54" pathLength="1"/></svg>
       </figure>
     </div>
   </section>
@@ -187,18 +185,6 @@
     <p class="tools">Made with TypeScript, JavaScript, React, Next.js, Node.js, Supabase and Firebase.</p>
     <div class="peek" aria-hidden="true"><img alt=""></div>
   </section>
-
-  <!-- GAME: to remove the game, delete this section, the other lines marked GAME, css/game.css and js/game.js -->
-  <section class="game" id="game">
-    <h2><span class="fine">Mind the</span> bugs</h2>
-    <p class="game-help">Collect the semicolons, dodge the bugs. Steer with your finger, the mouse or the arrow keys.</p>
-    <div class="game-box">
-      <canvas></canvas>
-      <p class="game-score"><b>0</b> <span></span></p>
-      <div class="game-over"><p></p><button>Start</button></div>
-    </div>
-  </section>
-  <!-- /GAME -->
 </main>
 
 <section class="social light lined dark-lines" id="contact">
@@ -230,6 +216,5 @@
 <script src="js/reveal.js" defer></script>
 <script src="js/main.js" defer></script>
 <script src="js/extras.js" defer></script>
-<script src="js/game.js" defer></script><!-- GAME -->
 </body>
 </html>

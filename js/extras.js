@@ -57,10 +57,9 @@ const PLACES = {
   const say = (text, cls) => { const d = document.createElement('div'); d.textContent = text; if (cls) d.className = cls; out.append(d); out.scrollTop = out.scrollHeight; return d; };
   const link = (label, url) => { const d = say(''), a = document.createElement('a'); a.href = url; a.textContent = label; d.append(a); };
   const L = (en, de) => LANG === 'de' ? de : en;
-  const jump = id => { term.close(); go($(id)); };
   const CMD = {
-    help: () => say(L('whoami     who I am\nwork       what I do all day\ncars       the dream garage\ntrips      where I have been\nsocials    where to find me\nsign       my signature\nal         some AL\nlang       switch to German\ngame       play\nclear      tidy up\nexit       leave',
-      'whoami     wer ich bin\nwork       was ich den ganzen Tag mache\ncars       die Traumgarage\ntrips      wo ich schon war\nsocials    wo du mich findest\nsign       meine Unterschrift\nal         etwas AL\nlang       auf Englisch wechseln\ngame       spielen\nclear      aufräumen\nexit       raus hier')),
+    help: () => say(L('whoami     who I am\nwork       what I do all day\ncars       the dream garage\ntrips      where I have been\nsocials    where to find me\nsign       my signature\nal         some AL\nlang       switch to German\nclear      tidy up\nexit       leave',
+      'whoami     wer ich bin\nwork       was ich den ganzen Tag mache\ncars       die Traumgarage\ntrips      wo ich schon war\nsocials    wo du mich findest\nsign       meine Unterschrift\nal         etwas AL\nlang       auf Englisch wechseln\nclear      aufräumen\nexit       raus hier')),
     whoami: () => say(L('Leandro Šabotić\nApprentice application developer, Boss Info, Sursee\nInto: cars, music, gaming, flight sim', 'Leandro Šabotić\nLernender Applikationsentwickler, Boss Info, Sursee\nMag: Autos, Musik, Gaming, Flugsimulator')),
     work: () => say(L('ERP with Microsoft Dynamics 365 Business Central, in AL and C/AL.', 'ERP mit Microsoft Dynamics 365 Business Central, in AL und C/AL.')),
     cars: () => { $$('.garage li p').forEach(p => say('- ' + p.lastChild.textContent.trim() + ' ' + p.firstChild.textContent)); say(L('Owned: 0', 'Davon meine: 0')); },
@@ -69,7 +68,6 @@ const PLACES = {
     sign: () => { const s = $('.signature').cloneNode(true); s.removeAttribute('class'); s.setAttribute('style', 'width:min(320px,80%);fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round'); say('').append(s); out.scrollTop = out.scrollHeight; },
     al: () => say("trigger OnRun()\nbegin\n    Message('Hello from Sursee');\nend;"),
     lang: () => { setLang(LANG === 'de' ? 'en' : 'de'); say(L('Now in English.', 'Jetzt auf Deutsch.')); },
-    game: () => $('#game') ? jump('#game') : say(L('No game here.', 'Kein Spiel da.')),
     clear: () => out.replaceChildren(), exit: () => term.close(),
     sudo: () => say(L('Nice try.', 'Netter Versuch.')), ls: () => say('cars/  trips/  work/  socials/'),
   };
