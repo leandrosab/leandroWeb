@@ -6,7 +6,7 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 // Smooth scrolling
 let lenis = null;
 if (!calm && window.Lenis) {
-  lenis = new Lenis({ lerp: .11 });
+  lenis = new Lenis({ lerp: .17 });
   const tick = t => { lenis.raf(t); requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
 }
@@ -51,16 +51,18 @@ const lengths = strokes.map(p => p.getTotalLength()), total = lengths.reduce((a,
 const trip = $('.trip'), track = $('.trip-track'), shots = $$('.trip figure');
 const SPEED = .8;                                              // less scrolling than sliding
 const phone = matchMedia('(max-width: 760px)');
-let run = 0;
+let run = 0, mids = [];                                        // where the middle of each photo sits on the track
 function measure() {
   run = !calm ? Math.max(0, track.scrollWidth - innerWidth) : 0;
+  const from = track.getBoundingClientRect().left;
+  mids = shots.map(s => { const b = s.getBoundingClientRect(); return b.left + b.width / 2 - from; });
   trip.style.height = run ? `calc(${run * SPEED}px + 100svh)` : '';
 }
 
 const demo = $('.demo'), code = $$('.ln');
 
 // Cars open from below, the two figures move towards each other
-const cars = $$('.shot'), pile = $$('.garage li'), sides = $$('.side'), figures = $$('.side img'), previews = $$('.works img');
+const cars = $$('.shot'), pile = $$('.garage li'), sides = $$('.side'), figures = $$('.side img');
 pile.forEach((li, i) => li.style.setProperty('--i', i));
 
 function update() {
@@ -68,22 +70,23 @@ function update() {
   if (run && tr.top < innerHeight && tr.bottom > 0) {
     const left = run * clamp(-tr.top / (run * SPEED));
     track.style.transform = `translate3d(${-left}px,0,0)`;
-    for (const s of shots) {
-      const b = s.getBoundingClientRect(), mid = (b.left + b.width / 2) / innerWidth - .5;
-      s.style.setProperty('--shift', `${clamp(mid, -1, 1) * -5}%`);
-    }
+    shots.forEach((s, i) => {
+      const mid = (mids[i] - left) / innerWidth - .5;
+      if (Math.abs(mid) < 1.3) s.style.setProperty('--shift', `${clamp(mid, -1, 1) * -5}%`);
+    });
   }
+  const boxes = sides.map(s => s.getBoundingClientRect()), stack = phone.matches ? pile.map(l => l.getBoundingClientRect()) : [];   // read first, then write
   sides.forEach((side, i) => {
-    const d = side.getBoundingClientRect();
+    const d = boxes[i];
     if (d.top > innerHeight || d.bottom < 0) return;
     const p = clamp((innerHeight - d.top) / (innerHeight * .95));
     figures[i].style.setProperty('--away', `${(1 - p) * (phone.matches ? 70 : 26) * (i ? 1 : -1)}vw`);
     side.classList.toggle('live', p > .85);
   });
   if (phone.matches) pile.forEach((li, i) => {                 // cars further down the pile step back
-    const r = li.getBoundingClientRect(), next = pile[i + 1];
+    const r = stack[i], next = stack[i + 1];
     if (r.top > innerHeight || r.bottom < 0) return;
-    const covered = next ? clamp((r.bottom - next.getBoundingClientRect().top) / r.height) : 0;
+    const covered = next ? clamp((r.bottom - next.top) / r.height) : 0;
     li.style.setProperty('--back', 1 - covered * .07);
     li.classList.toggle('live', r.top < innerHeight * .22);
   });
@@ -93,10 +96,11 @@ function update() {
     code.forEach((l, i) => l.style.setProperty('--t', clamp(typed - i)));
     demo.style.setProperty('--n', clamp((typed - code.length) / 2));
   }
-  for (const c of [...cars, ...previews]) {
-    const r = c.getBoundingClientRect();
-    if (r.top < innerHeight * 1.1) c.style.setProperty('--clip', `${(1 - clamp((innerHeight * 1.02 - r.top) / (innerHeight * .5))) * 60}%`);
-  }
+  const tops = phone.matches ? [] : cars.map(c => c.getBoundingClientRect());   // phones show the cars as a pile
+  tops.forEach((r, i) => {
+    const c = cars[i];
+    if (r.bottom > 0 && r.top < innerHeight * 1.1) c.style.setProperty('--clip', `${(1 - clamp((innerHeight * 1.02 - r.top) / (innerHeight * .5))) * 60}%`);
+  });
   const vh = innerHeight, m = message.getBoundingClientRect();
   if (m.top < vh && m.bottom > 0) {
     const p = clamp((vh - m.top) / (m.height + vh));
@@ -128,6 +132,34 @@ else {
 const race = $('.p-race video');
 new IntersectionObserver(([e]) => { e.isIntersecting && !calm ? race.play().catch(() => {}) : race.pause(); }).observe(race);
 new IntersectionObserver(([e]) => e.target.classList.toggle('open', e.isIntersecting), { threshold: .35 }).observe($('.fan'));
+
+// The background lines only move while their section is on screen
+{
+  const seen = new IntersectionObserver(list => list.forEach(e => e.target.classList.toggle('seen', e.isIntersecting)));
+  $$('.lined').forEach(el => seen.observe(el));
+}
+
+// Projects on phones: the drawing on a card starts when the card is in view
+{
+  const flaps = $$('.flaps b'), words = flaps.map(b => b.textContent), abc = 'ABCDEFGHIKLMNOPRSTUVWZ';
+  let timer;
+  const flip = () => {
+    let n = 0; clearInterval(timer);
+    timer = setInterval(() => {
+      flaps.forEach((b, i) => { b.textContent = n > 4 + i * .55 || words[i] === ' ' ? words[i] : abc[Math.random() * abc.length | 0]; });
+      if (n++ > 4 + flaps.length * .55) clearInterval(timer);
+    }, 65);
+  };
+  if (calm) $$('.works li').forEach(li => li.classList.add('live'));
+  else {
+    const watch = new IntersectionObserver(list => list.forEach(e => {
+      const on = e.intersectionRatio >= .55; if (on === e.target.classList.contains('live')) return;
+      e.target.classList.toggle('live', on);
+      if (phone.matches && on && e.target.querySelector('.flaps')) flip();
+    }), { threshold: [0, .55] });
+    $$('.works li').forEach(li => watch.observe(li));
+  }
+}
 
 // The photo fan: tap it to bring the next photo to the front. On phones it also turns by itself
 {

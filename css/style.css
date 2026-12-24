@@ -25,12 +25,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* signature intro */
 .intro{display:none}
-.intro-on .intro{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:var(--blue);animation:lift .8s 1.6s cubic-bezier(.7,0,.2,1) forwards}
+.intro-on .intro{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:var(--blue);animation:lift .7s 1.1s cubic-bezier(.7,0,.2,1) forwards}
 .intro svg{width:min(78vw,680px);overflow:visible;fill:none;stroke:#fff;stroke-width:4.4;stroke-linecap:round;stroke-linejoin:round}
 .intro path{stroke-dasharray:1.002;stroke-dashoffset:1.002;visibility:hidden;animation:ink linear forwards}
 @keyframes ink{from{visibility:visible;stroke-dashoffset:1.002}to{visibility:visible;stroke-dashoffset:0}}
 @keyframes lift{to{transform:translateY(-101%);visibility:hidden}}
-.intro-on .disc{animation-delay:1.75s}.intro-on :is(.me,.reveal){animation-delay:1.9s}.intro-on .line>span{animation-delay:2.05s}
+.intro-on .disc{animation-delay:1.15s}.intro-on :is(.me,.reveal){animation-delay:1.25s}.intro-on .line>span{animation-delay:1.35s}
 
 /* top bar and menu */
 .bar-right{display:flex;align-items:center;gap:22px}
@@ -56,7 +56,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* hero. --s, --x and --y are set in js/reveal.js so the photo and the liquid layer line up */
 .hero{position:sticky;top:0;height:100svh;min-height:540px;overflow:hidden;background:radial-gradient(120% 90% at 62% 38%,var(--coal-2),var(--coal) 70%)}
 .disc,.me{position:absolute;left:0;top:0;transform-origin:0 0}
-.disc{width:var(--d,40vh);height:var(--d,40vh);translate:calc(var(--dx,55vw) + var(--px,0px)) calc(var(--dy,20vh) + var(--py,0px));border-radius:50%;background:linear-gradient(200deg,#fff,#cfd3da);animation:grow 1.1s var(--ease) both;transform-origin:50% 50%}
+.disc{width:var(--d,40vh);height:var(--d,40vh);translate:var(--dx,55vw) var(--dy,20vh);border-radius:50%;background:linear-gradient(200deg,#fff,#cfd3da);animation:grow 1.1s var(--ease) both;transform-origin:50% 50%}
 .me{width:var(--w,160vh);height:auto;max-width:none;translate:var(--x,10vw) var(--y,10vh);animation:rise 1.2s .15s var(--ease) both}
 .reveal{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;animation:rise 1.2s .15s var(--ease) both}
 .hero.gl .me{opacity:0;animation:none}
@@ -91,7 +91,7 @@ h1 .fine{font-size:.575em;letter-spacing:-.03em;margin-bottom:.02em}
 .band{white-space:nowrap;font-size:min(30vh,24vw);letter-spacing:-.02em;line-height:1.16;width:max-content;will-change:transform}
 .band-fine{font-size:min(23vh,18.5vw)}
 .message figure{position:absolute;left:50%;top:50%;width:min(400px,58vw);translate:-50% -50%}
-.message figure img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) brightness(.6) contrast(1.15)}
+.message figure img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 .signature{position:absolute;left:50%;top:58%;width:172%;translate:-50% -50%;rotate:-2deg;overflow:visible;fill:none;stroke:#fff;stroke-width:4.6;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:760px){.signature{width:146%}}
 .signature path{visibility:var(--v,hidden);stroke-dasharray:1.002;stroke-dashoffset:var(--o,1.002)}
@@ -106,9 +106,10 @@ h1 .fine{font-size:.575em;letter-spacing:-.03em;margin-bottom:.02em}
 
 /* wandering lines behind a section */
 .lined{isolation:isolate;overflow:clip}
-.lined::before{content:"";position:absolute;inset:-12% -8%;z-index:-1;background:url(../img/lines-light.svg) center/cover;pointer-events:none;animation:drift 38s ease-in-out infinite alternate}
+.lined::before{content:"";position:absolute;inset:-12% -8%;z-index:-1;background:url(../img/lines-light.svg) center/cover;pointer-events:none}
+@media(min-width:761px){.lined.seen::before{will-change:transform;animation:drift 38s ease-in-out infinite alternate}}   /* only while on screen */
 .dark-lines::before{background-image:url(../img/lines-dark.svg)}
-@keyframes drift{from{transform:translate(-2.5%,-3%)}to{transform:translate(2.5%,3%) scale(1.06)}}
+@keyframes drift{from{transform:translate(-2.5%,-3%)}to{transform:translate(2.5%,3%)}}
 
 /* what I do: the code writes itself while you scroll, then the new field shows up on the card */
 .job{position:relative;z-index:1;background:var(--coal);padding:clamp(100px,12vw,180px) var(--gap)}
@@ -195,7 +196,7 @@ h1 .fine{font-size:.575em;letter-spacing:-.03em;margin-bottom:.02em}
 .side-on ul{justify-content:flex-end}
 .side img{width:min(54vw,150vh);max-width:none;height:auto;margin-top:auto;translate:var(--away,0) 0;transition:scale .8s var(--ease)}
 .side-on img{align-self:flex-end;margin-right:calc(clamp(18px,2.6vw,44px)*-.4);transform-origin:0 100%}
-.side-off img{align-self:flex-start;margin-left:calc(clamp(18px,2.6vw,44px)*-.4);filter:grayscale(1) contrast(1.05);transform-origin:100% 100%}
+.side-off img{align-self:flex-start;margin-left:calc(clamp(18px,2.6vw,44px)*-.4);transform-origin:100% 100%}
 .side:hover img,.side:focus-visible img{scale:1.05}
 .side:focus-visible{outline-offset:-10px}
 .scribble{position:absolute;width:auto;height:1.15em;top:.36em;fill:none;stroke:var(--coal);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;overflow:visible;rotate:-9deg;pointer-events:none}
@@ -227,7 +228,7 @@ h1 .fine{font-size:.575em;letter-spacing:-.03em;margin-bottom:.02em}
 .works a{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:20px;padding:clamp(18px,2.2vw,32px) 0;transition:color .3s,padding .5s var(--ease)}
 .work-name{font-size:clamp(46px,8.4vw,140px);letter-spacing:-.03em}
 .work-text{font-size:clamp(17px,1.5vw,21px);max-width:18em;justify-self:end}
-.works img{display:none}
+.works img,.work-art{display:none}
 .tools{margin-top:34px;max-width:34em;color:#4b505a}
 .peek{position:fixed;left:0;top:0;z-index:10;width:min(30vw,440px);aspect-ratio:8/5;overflow:hidden;pointer-events:none;clip-path:inset(50%);transition:clip-path .5s var(--ease)}
 .peek.on{clip-path:inset(0)}
@@ -333,15 +334,54 @@ h1 .fine{font-size:.575em;letter-spacing:-.03em;margin-bottom:.02em}
   .demo pre{margin:0 calc(-1*var(--gap));padding-inline:var(--gap);font-size:min(2.95vw,12px)}
   .card{right:0;width:78%}
   .side ul{font-size:19px}
-  .works a{grid-template-columns:minmax(0,1fr);gap:10px;padding:24px 0}
-  .work-name{font-size:15vw}
-  .work-text{justify-self:start}
+  .built{padding-block:90px 70px}
 }
 @media(hover:none){
-  .works img{display:block;width:100%;height:auto;margin-top:8px;clip-path:inset(var(--clip,0) 0 0 0)}.peek{display:none}
+  .works img{display:block;width:100%;height:auto;margin-top:8px}.peek{display:none}
   .side.live .scribble path{stroke-dashoffset:0;visibility:visible}
   .fan{touch-action:pan-y}
 }
+/* projects on phones: big cards to swipe, each with its own drawing */
+@media(max-width:760px){
+  .works{display:flex;gap:12px;margin:0 calc(-1*var(--gap));padding:0 var(--gap);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:var(--gap);scrollbar-width:none}
+  .works::-webkit-scrollbar{display:none}
+  .works li,.works li:last-child{flex:none;width:min(80vw,340px);border:0;scroll-snap-align:start}
+  .works a,.works a:hover{display:flex;flex-direction:column;align-items:stretch;gap:10px;height:min(126vw,540px);padding:20px;overflow:hidden;background:var(--coal);color:#fff}
+  .works li:nth-child(2) a{background:var(--blue)}
+  .works img{display:none}
+  .work-art{display:grid;flex:1;min-height:0;place-items:center}
+  .work-art svg{width:100%;height:100%;overflow:visible;fill:none}
+  .work-name{font-size:min(14.5vw,62px)}
+  :lang(de) .work-name{font-size:min(13vw,56px)}
+  .work-text{justify-self:start;max-width:none;min-height:2.8em;line-height:1.4}
+  /* globe */
+  .sea{fill:var(--blue)}
+  .work-art svg :is(.turn ellipse,path){stroke:rgb(255 255 255/.45);stroke-width:1.2;vector-effect:non-scaling-stroke}
+  .turn ellipse{transform-origin:120px 120px;animation:turn 9s ease-in-out infinite alternate paused}
+  .turn ellipse:nth-child(2){animation-delay:-3s}.turn ellipse:nth-child(3){animation-delay:-6s}
+  .work-art svg path.route{vector-effect:none;stroke:#fff;stroke-width:2.5;stroke-dasharray:1;animation:fly 5s ease-in-out infinite paused}
+  .stop{fill:#fff}
+  .work-art svg .plane path{fill:#fff;stroke:none}
+  .plane{offset-path:path("M44 160C70 74 142 48 198 92");offset-distance:100%;animation:plane 5s ease-in-out infinite paused}
+  .live :is(.turn ellipse,.route,.plane){animation-play-state:running}
+  /* cards */
+  .work-art rect{fill:#fff}
+  .work-art text{font:700 40px/1 Antonio,sans-serif;fill:var(--coal)}
+  .work-art svg .card-a path{fill:var(--coal);stroke:none}.work-art svg .card-k :is(path,text){fill:var(--blue);stroke:none}
+  .card-a,.card-k{transform:translate(170px,-190px) rotate(80deg);transition:transform .7s var(--ease)}
+  .card-k{transition-delay:.22s}
+  .card-k rect{stroke:var(--blue);stroke-width:3}
+  .live .card-a{transform:translate(-34px,-4px) rotate(-11deg)}.live .card-k{transform:translate(32px,6px) rotate(9deg)}
+  /* departure board */
+  .flaps{display:grid;gap:7px;width:100%}
+  .flaps>span{display:grid;grid-template-columns:1.7fr repeat(6,1fr);gap:4px;align-items:center}
+  .flaps i{font:500 17px/1 "Instrument Sans",sans-serif;font-variant-numeric:tabular-nums;color:#c5c9d2}
+  .flaps b{position:relative;display:grid;place-items:center;aspect-ratio:3/4;background:#30333b;font:700 min(6.6vw,28px)/1 Antonio,sans-serif}
+  .flaps b::after{content:"";position:absolute;inset:50% 0 auto;height:1px;background:var(--coal)}
+}
+@keyframes turn{from{transform:scaleX(1)}to{transform:scaleX(-1)}}
+@keyframes fly{from{stroke-dashoffset:1}70%,to{stroke-dashoffset:0}}
+@keyframes plane{from{offset-distance:0%}70%,to{offset-distance:100%}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .message{height:auto}.message-pin{position:relative}

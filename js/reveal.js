@@ -1,7 +1,7 @@
 // The hero: lines up the photo and gives it a little depth.
 // Wherever the pointer goes, the photo turns into a portrait made of source code.
 (() => {
-  const hero = document.querySelector('.hero'), canvas = hero.querySelector('.reveal');
+  const hero = document.querySelector('.hero'), canvas = hero.querySelector('.reveal'), disc = hero.querySelector('.disc');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const PHOTO = { w: 2576, h: 1449, faceX: 1640, faceY: 745, disc: 560, head: 1010 };  // measured on the photo
   let quality = 1, slow = 0;                                   // drops a step on devices that cannot keep up
@@ -49,9 +49,11 @@
     float box(vec2 u){return step(0.,u.x)*step(u.x,1.03)*step(0.,u.y)*step(u.y,1.03);}   // a bit over, so the shift never shows an edge
     void main(){vec2 q=v*vec2(ratio,1.);
       vec2 px=vec2(v.x,1.-v.y)*res, uv=(px-off)/sc;
-      vec2 u=uv;for(int i=0;i<4;i++)u=uv+look*(texture2D(depth,u).r-.42);                    // near things move more than far things
+      if(uv.x<-.03||uv.y<-.03){if(texture2D(trail,v).r<.12){gl_FragColor=vec4(0.);return;}}       // empty background: nothing to do
+      vec2 u=uv;for(int i=0;i<2;i++)u=uv+look*(texture2D(depth,u).r-.42);                    // near things move more than far things
       vec4 me=texture2D(photo,u)*box(u);
-      float k=texture2D(trail,v).r+n(q*4.+t*.2)*.10+n(q*9.-t*.3)*.04;
+      float k=texture2D(trail,v).r;if(k<.12){gl_FragColor=me;return;}
+      k+=n(q*4.+t*.2)*.10+n(q*9.-t*.3)*.04;
       float m=smoothstep(.29,.305,k);
       if(m<=0.){gl_FragColor=me;return;}
       float ring=smoothstep(disc.z,disc.z-1.5,length(px-disc.xy));
@@ -82,7 +84,7 @@
   }
   const TH = 256; let TW, bufs = [];
   function resize() {
-    const dpr = Math.min(devicePixelRatio || 1, W < 761 ? 2 : 1.5) * quality;
+    const dpr = Math.min(devicePixelRatio || 1, 1.5) * quality;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     TW = Math.round(TH * W / H);
     for (const b of bufs) { gl.deleteTexture(b.t); gl.deleteFramebuffer(b.f); }
@@ -117,13 +119,19 @@
   addEventListener('touchstart', e => { from = null; point(e.touches[0].clientX, e.touches[0].clientY, e.target); }, { passive: true });
   addEventListener('touchmove', e => point(e.touches[0].clientX, e.touches[0].clientY, e.target), { passive: true });
 
-  let lx = 0, ly = 0;
+  let lx = 0, ly = 0, scrolled = -1e3;
 
   function frame(now) {
     if (!visible || document.hidden) { running = false; return; }
+    if (now - scrolled < 140 && hero.classList.contains('gl')) { then = now; requestAnimationFrame(frame); return; }   // leave the power to the scrolling
+    if (now - moved > 2600 && now - then < 30) { requestAnimationFrame(frame); return; }   // nobody is moving: half the frames are enough
     const dt = Math.min(now - then, 50) / 16.7; then = now;
-    slow = dt > 1.7 ? slow + 1 : Math.max(0, slow - 2);
-    if (slow > 45 && quality > .5) { quality -= .25; slow = 0; resize(); }
+    slow = dt > (now - moved > 2600 ? 2.6 : 1.7) ? slow + 1 : Math.max(0, slow - 2);
+    if (slow > 20) {
+      slow = 0; quality -= .25;
+      if (quality < .5) { hero.querySelector('.me').style.animation = 'none'; hero.classList.remove('gl'); canvas.remove(); disc.style.transform = ''; running = false; ready = false; return; }   // too weak: show the plain photo
+      resize();
+    }
     const t = now / 1000, idle = now - moved > 2600;
     if (idle && t > 1.6) {                                     // nobody is moving: wander across the face
       const a = t * .85, fx = (x + PHOTO.faceX * s) / W, fy = 1 - (y + PHOTO.faceY * s) / H;
@@ -133,7 +141,7 @@
     // look towards the pointer, or sway a little when nobody is there
     const gx = idle || !to ? Math.sin(t * .7) * .55 : clamp1((to[0] * W - x - PHOTO.faceX * s) / (W * .5)), gy = idle || !to ? Math.cos(t * .53) * .4 : clamp1((to[1] - .5) * 2);
     lx += (gx - lx) * Math.min(1, .07 * dt); ly += (gy - ly) * Math.min(1, .07 * dt);
-    hero.style.setProperty('--px', `${lx * -14}px`); hero.style.setProperty('--py', `${ly * 9}px`);
+    disc.style.transform = `translate(${lx * -14}px,${ly * 9}px)`;
     const [src, dst] = bufs;
     gl.useProgram(trail.p); gl.bindFramebuffer(gl.FRAMEBUFFER, dst.f); gl.viewport(0, 0, TW, TH);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, src.t);
@@ -163,6 +171,6 @@
     running = true; then = performance.now(); requestAnimationFrame(frame);
   }
   // the hero stays pinned under the page, so stop drawing once it is covered
-  addEventListener('scroll', () => { visible = scrollY < H * .98; start(); }, { passive: true });
+  addEventListener('scroll', () => { scrolled = performance.now(); visible = scrollY < H * .98; start(); }, { passive: true });
   document.addEventListener('visibilitychange', start);
 })();

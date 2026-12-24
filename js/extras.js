@@ -41,8 +41,8 @@ const PLACES = {
     $$('button.pin').forEach(b => b.setAttribute('aria-pressed', b.dataset.place === key));
     $$('.route').forEach(r => r.classList.toggle('on', r.dataset.to === key));
     row.replaceChildren(...PLACES[key].photos.map((f, i) => {
-      const img = new Image(); img.loading = 'lazy'; img.src = `img/${f}.jpg`; img.style.setProperty('--i', i);
-      img.alt = $(`.trip img[src="img/${f}.jpg"]`)?.alt ?? ''; return img;
+      const img = new Image(); img.loading = 'lazy'; img.src = `img/${f}-s.webp`; img.style.setProperty('--i', i);
+      img.alt = $(`.trip img[src="img/${f}.webp"]`)?.alt ?? ''; return img;
     }));
     row.scrollLeft = 0;
   };

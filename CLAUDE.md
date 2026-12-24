@@ -20,6 +20,8 @@ Personal website of Leandro Šabotić. Static site: plain HTML, CSS and JS, no f
 - Leandro tried a 3D mask in the hero and did not like it. Do not bring it back.
 - The photo trip (`.trip`) is pinned and slides sideways on every screen. `measure()` in `js/main.js` sets its height.
 - Phones get their own show, because there is no hover: the two sides slide over each other, the garage is a pile of sticky cards, scribbles draw themselves (class `live`) and the photo fan turns by itself. Keep new effects working by scroll or tap.
+- "Things I built": a list with hover previews on desktop, swipe cards with small drawings (`.work-art`, SVG and CSS) on phones. A new project needs both.
+- Speed matters. Photos are WebP, 1000 px wide at most, with a 600 px `-s` version for the fan and the trip map. The hero stops drawing while the page scrolls and switches itself off on weak devices. Nothing may animate off screen, and no CSS filters on photos: bake them in (`night-bw.webp`, `profile-bw.webp`).
 - Photos are cropped so strangers' faces and number plates stay out. Do the same with new ones, and strip location data before committing.
 - Every effect needs a calm version for `prefers-reduced-motion`.
 - Sections with class `light` switch the top bar to dark text.
