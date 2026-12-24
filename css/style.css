@@ -38,7 +38,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 [aria-expanded=true] .menu-icon::after{top:21px;transform:rotate(-45deg)}
 .menu{position:fixed;inset:0;z-index:20;background:var(--blue);display:grid;align-content:center;padding:var(--gap);clip-path:circle(0 at calc(100% - var(--gap) - 22px) 52px);visibility:hidden;transition:clip-path .8s var(--ease),visibility 0s .8s}
 .menu.open{clip-path:circle(150% at calc(100% - var(--gap) - 22px) 52px);visibility:visible;transition:clip-path .9s var(--ease),visibility 0s}
-.menu a{display:inline-block;font-size:min(9.8vh,14vw);padding:.04em 0;transition:translate .4s var(--ease),opacity .3s}
+.menu a{display:inline-block;font-size:min(8.6vh,13.5vw);padding:.04em 0;transition:translate .4s var(--ease),opacity .3s}
 .menu ul:hover a:not(:hover){opacity:.4}
 .menu a:hover{translate:.14em 0}
 
@@ -88,6 +88,26 @@ h1 .fine{font-size:.575em;letter-spacing:-.03em;margin-bottom:.02em}
 .lined::before{content:"";position:absolute;inset:-12% -8%;z-index:-1;background:url(../img/lines-light.svg) center/cover;pointer-events:none;animation:drift 38s ease-in-out infinite alternate}
 .dark-lines::before{background-image:url(../img/lines-dark.svg)}
 @keyframes drift{from{transform:translate(-2.5%,-3%)}to{transform:translate(2.5%,3%) scale(1.06)}}
+
+/* what I do: the code writes itself while you scroll, then the new field shows up on the card */
+.job{position:relative;z-index:1;background:var(--coal);padding:clamp(100px,12vw,180px) var(--gap)}
+.job h2{font-size:clamp(58px,9.4vw,170px);letter-spacing:-.03em;line-height:.95;margin-bottom:clamp(40px,5vw,80px)}
+.job-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(48px,6vw,110px);align-items:start}
+.job-lead{font-size:clamp(24px,2.3vw,36px);line-height:1.2;letter-spacing:-.02em;font-weight:500}
+.job dl{margin-top:clamp(26px,3vw,44px)}
+.job dl div{padding:20px 0;border-top:1px solid rgb(255 255 255/.28)}
+.job dt{font-size:22px;font-weight:600}
+.job dd{margin:6px 0 0;color:#c5c9d2;max-width:34em}
+.demo{position:relative}
+.demo pre{background:var(--blue);padding:clamp(18px,2.2vw,34px);padding-bottom:clamp(130px,11vw,170px);overflow:hidden;font:500 clamp(11px,1.08vw,16px)/1.65 ui-monospace,"Cascadia Code",Consolas,Menlo,monospace}
+.ln{display:block;white-space:pre;clip-path:inset(0 calc(100% - var(--t,1)*100%) 0 0)}
+.k{font-weight:700}.s{color:#ccd3ff}
+.card{position:absolute;right:clamp(-14px,-1vw,0px);bottom:52px;width:min(74%,380px);background:var(--fog);color:var(--coal);padding:18px 20px;font-size:16px}
+.card b{display:block;margin-bottom:8px;font-size:18px}
+.card div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-top:1px solid rgb(27 29 33/.18)}
+.card span:last-child{font-weight:600;text-align:right}
+.card .new{overflow:hidden;color:var(--blue);max-height:calc(var(--n,1)*42px);padding-block:calc(var(--n,1)*7px);opacity:var(--n,1)}
+.demo figcaption{margin-top:16px;color:#c5c9d2;font-size:16px}
 
 /* photo trip: the section is tall, the inside is pinned and slides sideways (height is set in main.js) */
 .trip{background:var(--fog);color:var(--coal)}
@@ -246,6 +266,11 @@ h1 .fine{font-size:.575em;letter-spacing:-.03em;margin-bottom:.02em}
   .fan{height:104vw}
   .fan img{width:58vw;margin-left:-29vw;height:88%}
   .fan.open{--open:7deg}
+  .job h2{font-size:19vw}
+  .job-grid{grid-template-columns:minmax(0,1fr)}
+  .demo pre{margin:0 calc(-1*var(--gap));padding-inline:var(--gap);font-size:min(2.95vw,12px)}
+  .card{right:0;width:78%}
+  .side ul{font-size:19px}
   .works a{grid-template-columns:minmax(0,1fr);gap:10px;padding:24px 0}
   .work-name{font-size:15vw}
   .work-text{justify-self:start}

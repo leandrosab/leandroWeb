@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Leandro Šabotić</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Leandro Šabotić, apprentice application developer at Boss Info in Sursee, Switzerland.">
+<meta name="description" content="Leandro Šabotić, apprentice application developer at Boss Info in Sursee, Switzerland. ERP with Microsoft Dynamics 365 Business Central, AL and C/AL.">
 <meta property="og:title" content="Leandro Šabotić">
 <meta property="og:description" content="Apprentice application developer in Sursee, Switzerland.">
 <meta name="theme-color" content="#1b1d21">
@@ -26,6 +26,7 @@
   <ul>
     <li><a href="#top">Home</a></li>
     <li><a href="#about">About</a></li>
+    <li><a href="#job">What I do</a></li>
     <li><a href="#trip">Out and about</a></li>
     <li><a href="#sides">On and off</a></li>
     <li><a href="#garage">Dream garage</a></li>
@@ -58,13 +59,37 @@
   </section>
 
   <section class="about light lined dark-lines" id="about">
-    <p class="fill">I’m Leandro. Since August 2025 I’ve been training as an application developer at Boss Info in Sursee. What I learn at work and at school, I turn into my own apps at home, the kind people can open and use.</p>
+    <p class="fill">I’m Leandro. Since August 2025 I’ve been training as an application developer at Boss Info in Sursee, where I work on ERP software. What I learn there and at school, I turn into my own apps at home, the kind people can open and use.</p>
     <dl class="facts">
       <div><dt>Company</dt><dd>Boss Info</dd></div>
       <div><dt>Training</dt><dd>Informatiker EFZ, application development</dd></div>
       <div><dt>In the job for</dt><dd id="uptime">over a year</dd></div>
       <div><dt>Local time</dt><dd id="clock">Sursee</dd></div>
     </dl>
+  </section>
+
+  <section class="job" id="job">
+    <h2><span class="fine">What I</span> actually do</h2>
+    <div class="job-grid">
+      <div class="job-text">
+        <p class="job-lead">I work with the software that companies run on.</p>
+        <dl>
+          <div><dt>ERP</dt><dd>One program for customers, orders, stock, invoices and accounting, so everybody in a company works with the same numbers.</dd></div>
+          <div><dt>Business Central</dt><dd>The ERP system I work with: Microsoft Dynamics 365 Business Central, or BC for short. It used to be called Navision, then NAV.</dd></div>
+          <div><dt>AL and C/AL</dt><dd>The languages behind it. AL is for extending Business Central today, C/AL is its older sibling from the NAV days.</dd></div>
+        </dl>
+      </div>
+      <figure class="demo">
+        <pre aria-label="Example of AL code that adds a field called Dream Car to the customer card"><code><span class="ln"><span class="k">pageextension</span> 50100 <span class="s">"Cars"</span> <span class="k">extends</span> <span class="s">"Customer Card"</span></span><span class="ln">{</span><span class="ln">    <span class="k">layout</span></span><span class="ln">    {</span><span class="ln">        <span class="k">addlast</span>(General)</span><span class="ln">        {</span><span class="ln">            <span class="k">field</span>(<span class="s">"Dream Car"</span>; Rec.<span class="s">"Dream Car"</span>)</span><span class="ln">            {</span><span class="ln">                ApplicationArea = All;</span><span class="ln">            }</span><span class="ln">        }</span><span class="ln">    }</span><span class="ln">}</span></code></pre>
+        <div class="card" aria-hidden="true">
+          <b>Customer card</b>
+          <div><span>Name</span><span>Sample customer</span></div>
+          <div><span>City</span><span>Sursee</span></div>
+          <div class="new"><span>Dream car</span><span>Ferrari F40</span></div>
+        </div>
+        <figcaption>A made-up example: a few lines of AL, and the customer card gets a new field.</figcaption>
+      </figure>
+    </div>
   </section>
 
   <section class="trip light" id="trip" aria-label="Out and about">
@@ -102,8 +127,8 @@
   <section class="sides lined" id="sides" aria-label="On and off">
     <div class="side side-on" tabindex="0">
       <h2><span class="fine">On the</span> job<svg class="scribble" viewBox="-5 -69 107 38" aria-hidden="true"><path d="M18 -64Q12 -64 9 -62Q6 -61 5 -59Q3 -58 2 -55Q0 -52 0 -48Q0 -45 2 -42Q3 -39 6 -38Q9 -36 12 -36Q15 -36 18 -38Q21 -39 23 -41Q24 -42 26 -45Q27 -48 27 -52Q27 -55 26 -58Q24 -61 21 -62Q18 -64 17 -62Q15 -61 15 -58Q15 -55 17 -52Q18 -48 21 -47Q24 -45 29 -45Q33 -45 36 -47Q39 -48 41 -50L42 -52" pathLength="1" style="--i:0"/><path d="M42 -52Q48 -61 52 -62Q55 -64 56 -62Q58 -61 58 -59Q58 -58 56 -52Q55 -45 53 -41L52 -36" pathLength="1" style="--i:1"/><path d="M55 -45Q58 -52 61 -56Q64 -61 67 -62Q70 -64 73 -64Q76 -64 77 -62Q79 -61 79 -58Q79 -55 77 -50Q76 -45 76 -42Q76 -39 77 -38Q79 -36 80 -36Q82 -36 85 -38Q88 -39 89 -41Q91 -42 94 -47L97 -52" pathLength="1" style="--i:2"/></svg></h2>
-      <p>What I’ve worked with so far in my training.</p>
-      <ul><li>Laravel</li><li>C#</li><li>Go</li><li>PowerShell</li></ul>
+      <p>ERP at work, and a bit of everything at school.</p>
+      <ul><li>Business Central</li><li>AL</li><li>C/AL</li><li>C#</li><li>Laravel</li><li>Go</li></ul>
       <img src="img/profile-code.webp" width="1700" height="795" alt="" loading="lazy">
     </div>
     <div class="side side-off" tabindex="0">

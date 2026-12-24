@@ -24,3 +24,4 @@ Personal website of Leandro Šabotić. Static site: plain HTML, CSS and JS, no f
 - Sections with class `light` switch the top bar to dark text.
 - Only write facts about Leandro that he has confirmed. No birth date, phone number or address on the site.
 - `impressum.html` and `datenschutz.html` are in German and English. The contact is marked with `<!-- KONTAKT -->` in four places. If the site ever gets analytics, a form, embeds or another host, update `datenschutz.html` in the same commit.
+- Leandro works on ERP with Microsoft Dynamics 365 Business Central, in AL and C/AL. The `.job` section explains it with a made-up AL example. Never put real customer names, code or screenshots from Boss Info on the site.

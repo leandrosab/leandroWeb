@@ -53,6 +53,8 @@ function measure() {
   trip.style.height = run ? `calc(${run * SPEED}px + 100svh)` : '';
 }
 
+const demo = $('.demo'), code = $$('.ln');
+
 // Cars open from below, the two figures move towards each other
 const cars = $$('.shot'), pile = $$('.garage li'), sides = $$('.side'), figures = $$('.side img'), previews = $$('.works img');
 pile.forEach((li, i) => li.style.setProperty('--i', i));
@@ -81,6 +83,12 @@ function update() {
     li.style.setProperty('--back', 1 - covered * .07);
     li.classList.toggle('live', r.top < innerHeight * .22);
   });
+  const p = demo.getBoundingClientRect();
+  if (p.top < innerHeight && p.bottom > 0) {                   // type the AL code, then add the field
+    const typed = clamp((innerHeight * .86 - p.top) / (innerHeight * .55)) * (code.length + 3);
+    code.forEach((l, i) => l.style.setProperty('--t', clamp(typed - i)));
+    demo.style.setProperty('--n', clamp((typed - code.length) / 2));
+  }
   for (const c of [...cars, ...previews]) {
     const r = c.getBoundingClientRect();
     if (r.top < innerHeight * 1.1) c.style.setProperty('--clip', `${(1 - clamp((innerHeight * 1.02 - r.top) / (innerHeight * .5))) * 60}%`);
