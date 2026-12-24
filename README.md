@@ -17,8 +17,8 @@ Then open <http://localhost:8000>. Opening `index.html` directly works too, but 
 | `index.html` | All the text and links |
 | `css/style.css` | Colours and fonts at the top, then one block per section |
 | `js/reveal.js` | The photo and the liquid code layer (WebGL) |
-| `js/main.js` | Smooth scrolling, menu, signature, project previews, clock |
-| `img/` | Photo cutout, code portrait, project screenshots |
+| `js/main.js` | Smooth scrolling, menu, signature, sideways photo trip, garage, photo fan, clock |
+| `img/` | Photos, cutouts, code portraits, background lines and the race video |
 
 ## Put it online
 
@@ -26,4 +26,4 @@ In this repo: Settings, Pages, Source "Deploy from a branch", branch `main`, fol
 
 ## Credits
 
-[Lenis](https://github.com/darkroomengineering/lenis) (MIT) for smooth scrolling. Fonts: Antonio and Instrument Sans (both SIL Open Font License).
+[Lenis](https://github.com/darkroomengineering/lenis) (MIT) for smooth scrolling. Fonts: Antonio, Bodoni Moda and Instrument Sans (all SIL Open Font License).

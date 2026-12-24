@@ -102,7 +102,7 @@
   let from = null, to = null, moved = -1e4, running = false, visible = true, then = 0;
   addEventListener('pointermove', e => {
     const r = hero.getBoundingClientRect();
-    if (e.clientY > r.bottom) return;
+    if (scrollY > H * .9 || !hero.parentElement.contains(e.target) && e.target.closest('.menu')) return;
     to = [(e.clientX - r.left) / W, 1 - (e.clientY - r.top) / H]; moved = performance.now();
     if (!from) from = to;
   }, { passive: true });
@@ -140,6 +140,7 @@
     if (running || !ready || calm) return;
     running = true; then = performance.now(); requestAnimationFrame(frame);
   }
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; start(); }).observe(hero);
+  // the hero stays pinned under the page, so stop drawing once it is covered
+  addEventListener('scroll', () => { visible = scrollY < H * .98; start(); }, { passive: true });
   document.addEventListener('visibilitychange', start);
 })();

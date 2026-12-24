@@ -17,7 +17,7 @@ const button = $('.menu-button'), menu = $('#menu');
 function toggle(open) {
   menu.classList.toggle('open', open); menu.inert = !open;
   button.setAttribute('aria-expanded', open); $('.menu-word').textContent = open ? 'Close' : 'Menu';
-  $('main').inert = $('footer').inert = open;
+  for (const el of [$('main'), $('.social'), $('.end')]) el.inert = open;
   tint();
   if (lenis) open ? lenis.stop() : lenis.start();
 }
@@ -36,13 +36,44 @@ const spans = [...fill.children];
 
 // The top bar turns dark over the light sections
 const bar = $('.bar'), light = $$('.light');
-const tint = () => bar.classList.toggle('on-light', !menu.classList.contains('open') && light.some(s => { const r = s.getBoundingClientRect(); return r.top < 52 && r.bottom > 52; }));
+const end = $('.end');
+const tint = () => { bar.classList.toggle('away', !menu.classList.contains('open') && end.getBoundingClientRect().top < 90); bar.classList.toggle('on-light', !menu.classList.contains('open') && light.some(s => { const r = s.getBoundingClientRect(); return r.top < 52 && r.bottom > 52; })); };
 addEventListener('scroll', tint, { passive: true }); addEventListener('resize', tint); tint();
 
 // Everything that moves with the scroll position
 const message = $('.message'), bands = $$('.band'), strokes = $$('.signature path');
 const lengths = strokes.map(p => p.getTotalLength()), total = lengths.reduce((a, b) => a + b, 0);
+// Photo trip: on wide screens the page scrolls down while the photos slide sideways
+const trip = $('.trip'), track = $('.trip-track'), shots = $$('.trip figure');
+const wide = matchMedia('(min-width: 761px)');
+let run = 0;
+function measure() {
+  run = wide.matches && !calm ? Math.max(0, track.scrollWidth - innerWidth) : 0;
+  trip.style.height = run ? `${run + innerHeight}px` : '';
+}
+
+// Cars open from below, the two figures move towards each other
+const cars = $$('.shot'), sides = $('.sides'), figures = $$('.side img');
+
 function update() {
+  const t = trip.getBoundingClientRect();
+  if (run && t.top < innerHeight && t.bottom > 0) {
+    const left = run * clamp(-t.top / run);
+    track.style.transform = `translate3d(${-left}px,0,0)`;
+    for (const s of shots) {
+      const mid = (s.offsetLeft + s.offsetWidth / 2 - left) / innerWidth - .5;
+      s.style.setProperty('--shift', `${clamp(mid, -1, 1) * -5}%`);
+    }
+  }
+  const d = sides.getBoundingClientRect();
+  if (d.top < innerHeight && d.bottom > 0) {
+    const away = (1 - clamp((innerHeight - d.top) / (innerHeight * .95))) * 26;
+    figures[0].style.setProperty('--away', `${-away}vw`); figures[1].style.setProperty('--away', `${away}vw`);
+  }
+  for (const c of cars) {
+    const r = c.getBoundingClientRect();
+    if (r.top < innerHeight * 1.1) c.style.setProperty('--clip', `${(1 - clamp((innerHeight * 1.02 - r.top) / (innerHeight * .5))) * 60}%`);
+  }
   const vh = innerHeight, m = message.getBoundingClientRect();
   if (m.top < vh && m.bottom > 0) {
     const p = clamp((vh - m.top) / (m.height + vh));
@@ -63,9 +94,14 @@ if (calm) strokes.forEach(s => { s.style.setProperty('--o', 0); s.style.setPrope
 else {
   let queued = false;
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; update(); }); } };
-  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
-  document.fonts.ready.then(update); update();
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', () => { measure(); ask(); });
+  document.fonts.ready.then(() => { measure(); update(); }); addEventListener('load', () => { measure(); update(); }); measure(); update();
 }
+
+// Play the race only while it is on screen, and open the photo fan when it arrives
+const race = $('.p-race video');
+new IntersectionObserver(([e]) => { e.isIntersecting && !calm ? race.play().catch(() => {}) : race.pause(); }).observe(race);
+new IntersectionObserver(([e]) => e.target.classList.toggle('open', e.isIntersecting), { threshold: .35 }).observe($('.fan'));
 
 // Project previews follow the pointer
 const peek = $('.peek'), pic = peek.querySelector('img');

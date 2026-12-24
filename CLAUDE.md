@@ -9,14 +9,16 @@ Personal website of Leandro Šabotić. Static site: plain HTML, CSS and JS, no f
 
 ## Design
 
-- Three colours only: coal `#1b1d21`, fog `#e6e8ec`, ink blue `#2438ff`. They are variables at the top of `css/style.css`.
-- Antonio for names and headings, Instrument Sans for text. Fonts are self-hosted in `fonts/`.
-- Sections are flat full-width colour fields. No cards, shadows or gradients.
-- The signature moment is the hero: moving the pointer turns the photo into a portrait made of source code. Keep everything else quiet.
+- Three colours, everything else comes from the photos: coal `#1b1d21`, fog `#e6e8ec`, ink blue `#2438ff`. They are variables at the top of `css/style.css`.
+- Headings mix two faces: Bodoni Moda (class `fine`) and Antonio. Instrument Sans for text. Fonts are self-hosted in `fonts/`.
+- Sections are flat full-width colour fields. No shadows or gradients. The only rounded cards are the photo fan. Thin wandering lines come from the class `lined` (`dark-lines` on light sections).
+- The running idea is Leandro and his code twin: the hero turns into source code under the pointer, and in "On the job / Off the clock" the two drink to each other.
 
 ## Good to know
 
 - `js/reveal.js`: `PHOTO` holds positions measured on the original 2576x1449 photo. If the photo changes, `img/leandro.webp` and `img/code.webp` must keep the same framing, and `PHOTO` must be measured again.
+- The photo trip (`.trip`) is pinned and slides sideways on wide screens. `measure()` in `js/main.js` sets its height. On phones it is a normal column.
+- Photos are cropped so strangers' faces and number plates stay out. Do the same with new ones, and strip location data before committing.
 - Every effect needs a calm version for `prefers-reduced-motion`.
 - Sections with class `light` switch the top bar to dark text.
 - Only write facts about Leandro that he has confirmed. No birth date, phone number or address on the site.
